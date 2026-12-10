@@ -1,0 +1,1617 @@
+object MainForm: TMainForm
+  Left = 80
+  Height = 786
+  Top = 50
+  Width = 1366
+  Caption = 'REGOLITH COMMAND - Planetary Rover Tactical Operations'
+  ClientHeight = 749
+  ClientWidth = 1366
+  Color = 2234900
+  Constraints.MinHeight = 680
+  Constraints.MinWidth = 1120
+  DoubleBuffered = True
+  Font.Color = 15918810
+  Font.Height = -12
+  Font.Name = 'Consolas'
+  KeyPreview = True
+  Menu = MainMenu1
+  ParentDoubleBuffered = False
+  Position = poScreenCenter
+  LCLVersion = '4.8.0.0'
+  OnCloseQuery = FormCloseQuery
+  OnCreate = FormCreate
+  OnDeactivate = FormDeactivate
+  OnDestroy = FormDestroy
+  OnKeyDown = FormKeyDown
+  OnKeyUp = FormKeyUp
+  object pnlTopBar: TPanel
+    Left = 0
+    Height = 64
+    Top = 0
+    Width = 1366
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 64
+    ClientWidth = 1366
+    Color = 2826522
+    DoubleBuffered = True
+    ParentBackground = False
+    ParentColor = False
+    ParentDoubleBuffered = False
+    TabOrder = 0
+    object lblMissionTitle: TLabel
+      Left = 12
+      Height = 17
+      Top = 7
+      Width = 184
+      Caption = 'SECTOR 01: CRATER BASIN'
+      Font.Color = 15247424
+      Font.Height = -14
+      Font.Name = 'Consolas'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblSolTime: TLabel
+      Left = 248
+      Height = 14
+      Top = 8
+      Width = 126
+      Caption = 'SOL 1/5 | 06:30:00'
+      Font.Color = 15247424
+      Font.Height = -12
+      Font.Name = 'Consolas'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblWeather: TLabel
+      Left = 408
+      Height = 14
+      Top = 8
+      Width = 210
+      Caption = 'CLEAR SKY | EXT -42C | SUN 12d'
+      Font.Color = 15918810
+      Font.Height = -12
+      Font.Name = 'Consolas'
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblCommStatus: TLabel
+      Left = 660
+      Height = 14
+      Top = 8
+      Width = 147
+      Caption = 'COMM: NEXT PASS 00:30'
+      Font.Color = 11311754
+      Font.Height = -12
+      Font.Name = 'Consolas'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblPrimaryProg: TLabel
+      Left = 884
+      Height = 14
+      Top = 8
+      Width = 161
+      Caption = 'PRIMARY: 0/2 (+0 BONUS)'
+      Font.Color = 15247424
+      Font.Height = -12
+      Font.Name = 'Consolas'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblLiveScore: TLabel
+      Left = 1072
+      Height = 14
+      Top = 8
+      Width = 133
+      Caption = 'SCORE: 0 (UNRANKED)'
+      Font.Color = 15918810
+      Font.Height = -12
+      Font.Name = 'Consolas'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object btnOpenBriefing: TButton
+      Left = 1068
+      Height = 24
+      Top = 34
+      Width = 68
+      Anchors = [akTop, akRight]
+      Caption = 'BRIEFING'
+      Font.Height = -11
+      Font.Name = 'Consolas'
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 1
+      TabStop = False
+      OnClick = btnOpenBriefingClick
+    end
+    object btnOpenUpgrades: TButton
+      Left = 1140
+      Height = 24
+      Top = 34
+      Width = 68
+      Anchors = [akTop, akRight]
+      Caption = 'UPGRADES'
+      Font.Height = -11
+      Font.Name = 'Consolas'
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 2
+      TabStop = False
+      OnClick = btnOpenUpgradesClick
+    end
+    object btnOpenSaveLoad: TButton
+      Left = 1212
+      Height = 24
+      Top = 34
+      Width = 76
+      Anchors = [akTop, akRight]
+      Caption = 'SAVE/LOAD'
+      Font.Height = -11
+      Font.Name = 'Consolas'
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 3
+      TabStop = False
+      OnClick = btnOpenSaveLoadClick
+    end
+    object btnMainMenu: TButton
+      Left = 1292
+      Height = 24
+      Top = 34
+      Width = 64
+      Anchors = [akTop, akRight]
+      Caption = 'MENU'
+      Font.Height = -11
+      Font.Name = 'Consolas'
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 4
+      TabStop = False
+      OnClick = btnMainMenuClick
+    end
+    object lblBattery: TLabel
+      Left = 12
+      Height = 14
+      Top = 38
+      Width = 161
+      Caption = 'BAT: 1150/1200 Wh (96%)'
+      Font.Color = 6867000
+      Font.Height = -12
+      Font.Name = 'Consolas'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object pbBattery: TProgressBar
+      Left = 186
+      Height = 14
+      Top = 38
+      Width = 110
+      Position = 96
+      Smooth = True
+      TabOrder = 0
+    end
+    object lblSolarNet: TLabel
+      Left = 308
+      Height = 14
+      Top = 38
+      Width = 196
+      Caption = 'SOLAR 140W | LOAD 45W (+95W)'
+      Font.Color = 6867000
+      Font.Height = -12
+      Font.Name = 'Consolas'
+      ParentColor = False
+      ParentFont = False
+    end
+    object lblCoreTemp: TLabel
+      Left = 516
+      Height = 14
+      Top = 38
+      Width = 91
+      Caption = 'CORE: +18.0 C'
+      Font.Color = 6867000
+      Font.Height = -12
+      Font.Name = 'Consolas'
+      Font.Style = [fsBold]
+      ParentColor = False
+      ParentFont = False
+    end
+    object pnlAlertStrip: TPanel
+      Left = 632
+      Height = 25
+      Top = 33
+      Width = 428
+      Anchors = [akTop, akLeft, akRight]
+      BevelOuter = bvNone
+      ClientHeight = 25
+      ClientWidth = 428
+      Color = 1971216
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 5
+      object lblAlertStrip: TLabel
+        Left = 8
+        Height = 14
+        Top = 5
+        Width = 412
+        AutoSize = False
+        Caption = 'ALL ROVER SUBSYSTEMS NOMINAL'
+        Font.Color = 6867000
+        Font.Height = -12
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+    end
+  end
+  object pnlLeftDock: TPanel
+    Left = 0
+    Height = 557
+    Top = 64
+    Width = 310
+    Align = alLeft
+    BevelOuter = bvNone
+    ClientHeight = 557
+    ClientWidth = 310
+    Color = 2826522
+    DoubleBuffered = True
+    ParentBackground = False
+    ParentColor = False
+    ParentDoubleBuffered = False
+    TabOrder = 1
+    object pnlRoverHealthCard: TPanel
+      Left = 8
+      Height = 216
+      Top = 6
+      Width = 294
+      BevelOuter = bvNone
+      ClientHeight = 216
+      ClientWidth = 294
+      Color = 4798764
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 0
+      object lblHdrKinematics: TLabel
+        Left = 10
+        Height = 14
+        Top = 6
+        Width = 161
+        Caption = 'ROVER TELEMETRY & HEALTH'
+        Font.Color = 15247424
+        Font.Height = -12
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object lblRoverState: TLabel
+        Left = 10
+        Height = 14
+        Top = 26
+        Width = 154
+        Caption = 'STATUS: IDLE / STANDBY'
+        Font.Color = 15918810
+        Font.Height = -12
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object lblRoverPos: TLabel
+        Left = 10
+        Height = 13
+        Top = 44
+        Width = 216
+        Caption = 'POS: X 1280.0m, Y 640.0m | ELV 1420m'
+        Font.Color = 15918810
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        ParentColor = False
+        ParentFont = False
+      end
+      object lblRoverMotion: TLabel
+        Left = 10
+        Height = 13
+        Top = 61
+        Width = 216
+        Caption = 'HDG 045 deg | SPD 0.00 m/s | SLIP 0%'
+        Font.Color = 15918810
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        ParentColor = False
+        ParentFont = False
+      end
+      object lblRoverSlope: TLabel
+        Left = 10
+        Height = 13
+        Top = 78
+        Width = 252
+        Caption = 'SLOPE 1.2 deg (P +0.5 / R -0.3) | REGOLITH'
+        Font.Color = 6867000
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        ParentColor = False
+        ParentFont = False
+      end
+      object lblRoverIntegrity: TLabel
+        Left = 10
+        Height = 13
+        Top = 100
+        Width = 102
+        Caption = 'INTEGRITY: 100.0%'
+        Font.Color = 6867000
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object pbIntegrity: TProgressBar
+        Left = 10
+        Height = 12
+        Top = 116
+        Width = 274
+        Position = 100
+        Smooth = True
+        TabOrder = 0
+      end
+      object lblRoverDust: TLabel
+        Left = 10
+        Height = 13
+        Top = 136
+        Width = 96
+        Caption = 'SOLAR DUST: 2.0%'
+        Font.Color = 15918810
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object pbDust: TProgressBar
+        Left = 10
+        Height = 12
+        Top = 152
+        Width = 274
+        Position = 2
+        Smooth = True
+        TabOrder = 1
+      end
+      object lblScienceMem: TLabel
+        Left = 10
+        Height = 13
+        Top = 172
+        Width = 138
+        Caption = 'SCIENCE MEM: 0 / 512 MB'
+        Font.Color = 15247424
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object pbScienceMem: TProgressBar
+        Left = 10
+        Height = 12
+        Top = 188
+        Width = 274
+        Smooth = True
+        TabOrder = 2
+      end
+    end
+    object pnlSubsystemsCard: TPanel
+      Left = 8
+      Height = 186
+      Top = 228
+      Width = 294
+      BevelOuter = bvNone
+      ClientHeight = 186
+      ClientWidth = 294
+      Color = 4798764
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 1
+      object lblHdrSubsystems: TLabel
+        Left = 10
+        Height = 14
+        Top = 6
+        Width = 140
+        Caption = 'SUBSYSTEM DIRECTIVES'
+        Font.Color = 15247424
+        Font.Height = -12
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object lblPowerMode: TLabel
+        Left = 10
+        Height = 13
+        Top = 26
+        Width = 102
+        Caption = 'MODE: EXPLORATION'
+        Font.Color = 15918810
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        ParentColor = False
+        ParentFont = False
+      end
+      object cmbPowerMode: TComboBox
+        Left = 10
+        Height = 21
+        Top = 42
+        Width = 274
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        ItemHeight = 13
+        ItemIndex = 0
+        Items.Strings = (
+          'Exploration (Nominal)'
+          'Power Save (Low Avionics)'
+          'Thermal Hibernate (Sleep)'
+          'Safe Mode (Rad Shielded)'
+        )
+        ParentFont = False
+        Style = csDropDownList
+        TabOrder = 0
+        TabStop = False
+        Text = 'Exploration (Nominal)'
+        OnChange = cmbPowerModeChange
+      end
+      object lblHeaterState: TLabel
+        Left = 10
+        Height = 13
+        Top = 70
+        Width = 96
+        Caption = 'HEATER: OFF (0W)'
+        Font.Color = 11311754
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        ParentColor = False
+        ParentFont = False
+      end
+      object cmbHeaterLevel: TComboBox
+        Left = 10
+        Height = 21
+        Top = 86
+        Width = 274
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        ItemHeight = 13
+        ItemIndex = 0
+        Items.Strings = (
+          'Off (0 W)'
+          'Level 1 (30 W)'
+          'Level 2 (60 W)'
+        )
+        ParentFont = False
+        Style = csDropDownList
+        TabOrder = 1
+        TabStop = False
+        Text = 'Off (0 W)'
+        OnChange = cmbHeaterLevelChange
+      end
+      object lblLidarState: TLabel
+        Left = 10
+        Height = 13
+        Top = 116
+        Width = 114
+        Caption = 'LIDAR: STANDBY (0W)'
+        Font.Color = 11311754
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        ParentColor = False
+        ParentFont = False
+      end
+      object chkLidarToggle: TCheckBox
+        Left = 172
+        Height = 17
+        Top = 114
+        Width = 102
+        Caption = 'LiDAR Scan [L]'
+        Font.Color = 15918810
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        ParentFont = False
+        TabOrder = 2
+        TabStop = False
+        OnChange = chkLidarToggleChange
+      end
+      object lblActuatorState: TLabel
+        Left = 10
+        Height = 13
+        Top = 134
+        Width = 102
+        Caption = 'STEERING: NOMINAL'
+        Font.Color = 6867000
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object lblTargetSpeed: TLabel
+        Left = 10
+        Height = 13
+        Top = 156
+        Width = 90
+        Caption = 'SPEED: 0.15 m/s'
+        Font.Color = 15918810
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        ParentColor = False
+        ParentFont = False
+      end
+      object tbTargetSpeed: TTrackBar
+        Left = 122
+        Height = 24
+        Top = 152
+        Width = 164
+        Frequency = 5
+        Max = 30
+        Min = 5
+        Position = 15
+        TabStop = False
+        TickStyle = tsNone
+        OnChange = tbTargetSpeedChange
+        TabOrder = 3
+      end
+    end
+    object pnlFieldActionsCard: TPanel
+      Left = 8
+      Height = 129
+      Top = 420
+      Width = 294
+      Anchors = [akTop, akLeft, akBottom]
+      BevelOuter = bvNone
+      ClientHeight = 129
+      ClientWidth = 294
+      Color = 3549728
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 2
+      object lblHdrActions: TLabel
+        Left = 10
+        Height = 14
+        Top = 6
+        Width = 168
+        Caption = 'FIELD & RECOVERY COMMANDS'
+        Font.Color = 15247424
+        Font.Height = -12
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object btnCoreDrill: TButton
+        Left = 10
+        Height = 26
+        Top = 26
+        Width = 134
+        Caption = 'CORE DRILL (65W)'
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentFont = False
+        TabOrder = 0
+        TabStop = False
+        OnClick = btnCoreDrillClick
+      end
+      object btnSpecScan: TButton
+        Left = 150
+        Height = 26
+        Top = 26
+        Width = 134
+        Caption = 'SPEC SCAN (35W)'
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentFont = False
+        TabOrder = 1
+        TabStop = False
+        OnClick = btnSpecScanClick
+      end
+      object btnUplinkData: TButton
+        Left = 10
+        Height = 26
+        Top = 56
+        Width = 134
+        Caption = 'UPLINK DATA (80W)'
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentFont = False
+        TabOrder = 2
+        TabStop = False
+        OnClick = btnUplinkDataClick
+      end
+      object btnShedDust: TButton
+        Left = 150
+        Height = 26
+        Top = 56
+        Width = 134
+        Caption = 'SHED DUST (15Wh)'
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentFont = False
+        TabOrder = 3
+        TabStop = False
+        OnClick = btnShedDustClick
+      end
+      object btnRecalibrate: TButton
+        Left = 10
+        Height = 24
+        Top = 86
+        Width = 274
+        Caption = 'RECALIBRATE STEERING ACTUATOR (15m)'
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        ParentFont = False
+        TabOrder = 4
+        TabStop = False
+        OnClick = btnRecalibrateClick
+      end
+      object btnEmergencyHalt: TButton
+        Left = 10
+        Height = 26
+        Top = 114
+        Width = 274
+        Caption = 'EMERGENCY HALT & PURGE [H]'
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentFont = False
+        TabOrder = 5
+        TabStop = False
+        OnClick = btnEmergencyHaltClick
+      end
+    end
+  end
+  object pnlRightDock: TPanel
+    Left = 1046
+    Height = 557
+    Top = 64
+    Width = 320
+    Align = alRight
+    BevelOuter = bvNone
+    ClientHeight = 557
+    ClientWidth = 320
+    Color = 2826522
+    DoubleBuffered = True
+    ParentBackground = False
+    ParentColor = False
+    ParentDoubleBuffered = False
+    TabOrder = 2
+    object pnlInspectorCard: TPanel
+      Left = 8
+      Height = 140
+      Top = 6
+      Width = 304
+      BevelOuter = bvNone
+      ClientHeight = 140
+      ClientWidth = 304
+      Color = 3549728
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 0
+      object lblHdrInspector: TLabel
+        Left = 10
+        Height = 14
+        Top = 6
+        Width = 154
+        Caption = 'TACTICAL MAP INSPECTOR'
+        Font.Color = 15247424
+        Font.Height = -12
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object lblInspTitle: TLabel
+        Left = 10
+        Height = 14
+        Top = 25
+        Width = 284
+        AutoSize = False
+        Caption = 'NO TARGET SELECTED'
+        Font.Color = 11311754
+        Font.Height = -12
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object lblInspCoords: TLabel
+        Left = 10
+        Height = 14
+        Top = 44
+        Width = 284
+        AutoSize = False
+        Caption = 'Click map entity or terrain cell'
+        Font.Color = 11311754
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        ParentColor = False
+        ParentFont = False
+      end
+      object lblInspTerrain: TLabel
+        Left = 10
+        Height = 14
+        Top = 62
+        Width = 284
+        AutoSize = False
+        Caption = 'ELV: -- | SLP: -- | SOIL: --'
+        Font.Color = 11311754
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        ParentColor = False
+        ParentFont = False
+      end
+      object lblInspExposure: TLabel
+        Left = 10
+        Height = 14
+        Top = 80
+        Width = 284
+        AutoSize = False
+        Caption = 'SOLAR: -- | ORBITER LOS: --'
+        Font.Color = 11311754
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        ParentColor = False
+        ParentFont = False
+      end
+      object lblInspScience: TLabel
+        Left = 10
+        Height = 14
+        Top = 98
+        Width = 284
+        AutoSize = False
+        Caption = 'SCIENCE: --'
+        Font.Color = 11311754
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        ParentColor = False
+        ParentFont = False
+      end
+      object lblInspRouteCost: TLabel
+        Left = 10
+        Height = 14
+        Top = 116
+        Width = 284
+        AutoSize = False
+        Caption = 'ROUTE EST: --'
+        Font.Color = 11311754
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+    end
+    object pnlQueueCard: TPanel
+      Left = 8
+      Height = 212
+      Top = 152
+      Width = 304
+      BevelOuter = bvNone
+      ClientHeight = 212
+      ClientWidth = 304
+      Color = 3549728
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 1
+      object lblQueueSummary: TLabel
+        Left = 10
+        Height = 14
+        Top = 6
+        Width = 284
+        AutoSize = False
+        Caption = 'QUEUE: 0 ACTIVE | 0 DRAFT (LAT 3.0s)'
+        Font.Color = 15247424
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object lstCommandQueue: TListBox
+        Left = 10
+        Height = 124
+        Top = 24
+        Width = 284
+        BorderStyle = bsNone
+        Color = clBlack
+        Font.Color = 15918810
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        ItemHeight = 14
+        ParentFont = False
+        TabOrder = 0
+        TabStop = False
+      end
+      object btnTransmitDrafts: TButton
+        Left = 10
+        Height = 24
+        Top = 154
+        Width = 186
+        Caption = 'UPLINK DRAFTS [ENTER]'
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentFont = False
+        TabOrder = 1
+        TabStop = False
+        OnClick = btnTransmitDraftsClick
+      end
+      object btnUndoDraft: TButton
+        Left = 200
+        Height = 24
+        Top = 154
+        Width = 94
+        Caption = 'UNDO [BKSP]'
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        ParentFont = False
+        TabOrder = 2
+        TabStop = False
+        OnClick = btnUndoDraftClick
+      end
+      object btnClearDrafts: TButton
+        Left = 10
+        Height = 22
+        Top = 182
+        Width = 138
+        Caption = 'CLEAR DRAFTS'
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        ParentFont = False
+        TabOrder = 3
+        TabStop = False
+        OnClick = btnClearDraftsClick
+      end
+      object btnClearQueue: TButton
+        Left = 154
+        Height = 22
+        Top = 182
+        Width = 140
+        Caption = 'PURGE REMOTE QUEUE'
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        ParentFont = False
+        TabOrder = 4
+        TabStop = False
+        OnClick = btnClearQueueClick
+      end
+    end
+    object pnlGraphCard: TPanel
+      Left = 8
+      Height = 179
+      Top = 370
+      Width = 304
+      Anchors = [akTop, akLeft, akBottom]
+      BevelOuter = bvNone
+      ClientHeight = 179
+      ClientWidth = 304
+      Color = 4798764
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 2
+      object btnGraphCombined: TButton
+        Left = 8
+        Height = 20
+        Top = 6
+        Width = 68
+        Caption = 'ALL'
+        Font.Height = -10
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentFont = False
+        TabOrder = 0
+        TabStop = False
+        OnClick = btnGraphCombinedClick
+      end
+      object btnGraphBattery: TButton
+        Left = 80
+        Height = 20
+        Top = 6
+        Width = 68
+        Caption = 'BAT'
+        Font.Height = -10
+        Font.Name = 'Consolas'
+        ParentFont = False
+        TabOrder = 1
+        TabStop = False
+        OnClick = btnGraphBatteryClick
+      end
+      object btnGraphThermal: TButton
+        Left = 152
+        Height = 20
+        Top = 6
+        Width = 68
+        Caption = 'TEMP'
+        Font.Height = -10
+        Font.Name = 'Consolas'
+        ParentFont = False
+        TabOrder = 2
+        TabStop = False
+        OnClick = btnGraphThermalClick
+      end
+      object btnGraphSlope: TButton
+        Left = 224
+        Height = 20
+        Top = 6
+        Width = 72
+        Caption = 'SLOPE'
+        Font.Height = -10
+        Font.Name = 'Consolas'
+        ParentFont = False
+        TabOrder = 3
+        TabStop = False
+        OnClick = btnGraphSlopeClick
+      end
+      object pbTelemetryGraph: TPaintBox
+        Left = 8
+        Height = 141
+        Top = 30
+        Width = 288
+        Anchors = [akTop, akLeft, akRight, akBottom]
+        OnPaint = pbTelemetryGraphPaint
+        OnResize = pbTelemetryGraphResize
+      end
+    end
+  end
+  object pnlBottomBar: TPanel
+    Left = 0
+    Height = 128
+    Top = 621
+    Width = 1366
+    Align = alBottom
+    BevelOuter = bvNone
+    ClientHeight = 128
+    ClientWidth = 1366
+    Color = 2826522
+    DoubleBuffered = True
+    ParentBackground = False
+    ParentColor = False
+    ParentDoubleBuffered = False
+    TabOrder = 3
+    object pnlControlStrip: TPanel
+      Left = 8
+      Height = 30
+      Top = 4
+      Width = 1350
+      Anchors = [akTop, akLeft, akRight]
+      BevelOuter = bvNone
+      ClientHeight = 30
+      ClientWidth = 1350
+      Color = 3549728
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 0
+      object btnPauseResume: TButton
+        Left = 6
+        Height = 24
+        Top = 3
+        Width = 108
+        Caption = 'PAUSE [SPACE]'
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentFont = False
+        TabOrder = 0
+        TabStop = False
+        OnClick = btnPauseResumeClick
+      end
+      object btnWarp1x: TButton
+        Left = 118
+        Height = 24
+        Top = 3
+        Width = 34
+        Caption = '1x'
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        ParentFont = False
+        TabOrder = 1
+        TabStop = False
+        OnClick = btnWarp1xClick
+      end
+      object btnWarp5x: TButton
+        Left = 154
+        Height = 24
+        Top = 3
+        Width = 34
+        Caption = '5x'
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        ParentFont = False
+        TabOrder = 2
+        TabStop = False
+        OnClick = btnWarp5xClick
+      end
+      object btnWarp20x: TButton
+        Left = 190
+        Height = 24
+        Top = 3
+        Width = 38
+        Caption = '20x'
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        ParentFont = False
+        TabOrder = 3
+        TabStop = False
+        OnClick = btnWarp20xClick
+      end
+      object btnWarp60x: TButton
+        Left = 230
+        Height = 24
+        Top = 3
+        Width = 38
+        Caption = '60x'
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        ParentFont = False
+        TabOrder = 4
+        TabStop = False
+        OnClick = btnWarp60xClick
+      end
+      object lblTimeWarp: TLabel
+        Left = 276
+        Height = 13
+        Top = 8
+        Width = 78
+        Caption = 'TIME: 1x WARP'
+        Font.Color = 6867000
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object btnWaypointMode: TButton
+        Left = 396
+        Height = 24
+        Top = 3
+        Width = 136
+        Caption = 'PLOT WAYPOINT [W]'
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentFont = False
+        TabOrder = 5
+        TabStop = False
+        OnClick = btnWaypointModeClick
+      end
+      object btnMeasureMode: TButton
+        Left = 536
+        Height = 24
+        Top = 3
+        Width = 84
+        Caption = 'MEASURE [M]'
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        ParentFont = False
+        TabOrder = 6
+        TabStop = False
+        OnClick = btnMeasureModeClick
+      end
+      object btnCenterRover: TButton
+        Left = 624
+        Height = 24
+        Top = 3
+        Width = 80
+        Caption = 'CENTER [C]'
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        ParentFont = False
+        TabOrder = 7
+        TabStop = False
+        OnClick = btnCenterRoverClick
+      end
+      object btnFollowRover: TButton
+        Left = 708
+        Height = 24
+        Top = 3
+        Width = 136
+        Caption = 'FOLLOW ROVER: OFF [F]'
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        ParentFont = False
+        TabOrder = 8
+        TabStop = False
+        OnClick = btnFollowRoverClick
+      end
+      object chkLayerContours: TCheckBox
+        Left = 856
+        Height = 17
+        Top = 6
+        Width = 66
+        Caption = 'Contours'
+        Checked = True
+        Color = clBlack
+        Font.Color = clCream
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        ParentColor = False
+        ParentFont = False
+        State = cbChecked
+        TabOrder = 9
+        TabStop = False
+        OnChange = chkLayerContoursChange
+      end
+      object chkLayerSlope: TCheckBox
+        Left = 934
+        Height = 17
+        Top = 6
+        Width = 48
+        Caption = 'Slope'
+        Checked = True
+        Font.Color = 15918810
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        ParentFont = False
+        State = cbChecked
+        TabOrder = 10
+        TabStop = False
+        OnChange = chkLayerSlopeChange
+      end
+      object chkLayerShadows: TCheckBox
+        Left = 996
+        Height = 17
+        Top = 6
+        Width = 60
+        Caption = 'Shadows'
+        Checked = True
+        Font.Color = 15918810
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        ParentFont = False
+        State = cbChecked
+        TabOrder = 11
+        TabStop = False
+        OnChange = chkLayerShadowsChange
+      end
+      object chkLayerLOS: TCheckBox
+        Left = 1068
+        Height = 17
+        Top = 6
+        Width = 36
+        Caption = 'LOS'
+        Font.Color = 15918810
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        ParentFont = False
+        TabOrder = 12
+        TabStop = False
+        OnChange = chkLayerLOSChange
+      end
+      object chkLayerTracks: TCheckBox
+        Left = 1118
+        Height = 17
+        Top = 6
+        Width = 54
+        Caption = 'Tracks'
+        Checked = True
+        Font.Color = 15918810
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        ParentFont = False
+        State = cbChecked
+        TabOrder = 13
+        TabStop = False
+        OnChange = chkLayerTracksChange
+      end
+      object lblToolMode: TLabel
+        Left = 1188
+        Height = 12
+        Top = 2
+        Width = 156
+        Alignment = taRightJustify
+        Anchors = [akTop, akRight]
+        AutoSize = False
+        Caption = 'TOOL: SELECT / INSPECT'
+        Font.Color = 15247424
+        Font.Height = -10
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object lblCursorCoords: TLabel
+        Left = 1188
+        Height = 12
+        Top = 15
+        Width = 156
+        Alignment = taRightJustify
+        Anchors = [akTop, akRight]
+        AutoSize = False
+        Caption = 'CURSOR: --'
+        Font.Color = 11311754
+        Font.Height = -10
+        Font.Name = 'Consolas'
+        ParentColor = False
+        ParentFont = False
+      end
+    end
+    object lstEventLog: TListBox
+      Left = 8
+      Height = 84
+      Top = 38
+      Width = 1350
+      Anchors = [akTop, akLeft, akRight, akBottom]
+      BorderStyle = bsNone
+      Color = 5057839
+      Font.Color = 15918810
+      Font.Height = -11
+      Font.Name = 'Consolas'
+      ItemHeight = 14
+      ParentFont = False
+      TabOrder = 1
+      TabStop = False
+    end
+  end
+  object pnlViewportHost: TPanel
+    Left = 310
+    Height = 557
+    Top = 64
+    Width = 736
+    Align = alClient
+    BevelOuter = bvNone
+    ClientHeight = 557
+    ClientWidth = 736
+    Color = 2234900
+    DoubleBuffered = True
+    ParentBackground = False
+    ParentColor = False
+    ParentDoubleBuffered = False
+    TabOrder = 4
+    object pbMapViewport: TPaintBox
+      Left = 0
+      Height = 557
+      Top = 0
+      Width = 736
+      Align = alClient
+      OnDblClick = pbMapViewportDblClick
+      OnMouseDown = pbMapViewportMouseDown
+      OnMouseLeave = pbMapViewportMouseLeave
+      OnMouseMove = pbMapViewportMouseMove
+      OnMouseUp = pbMapViewportMouseUp
+      OnMouseWheel = pbMapViewportMouseWheel
+      OnPaint = pbMapViewportPaint
+      OnResize = pbMapViewportResize
+    end
+    object pnlLoadingOverlay: TPanel
+      Left = 158
+      Height = 120
+      Top = 220
+      Width = 420
+      BevelOuter = bvLowered
+      ClientHeight = 120
+      ClientWidth = 420
+      Color = 2826522
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 0
+      Visible = False
+      object lblLoadingTitle: TLabel
+        Left = 16
+        Height = 18
+        Top = 16
+        Width = 388
+        Alignment = taCenter
+        AutoSize = False
+        Caption = 'GENERATING PLANETARY SECTOR TERRAIN...'
+        Font.Color = 15247424
+        Font.Height = -14
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object lblLoadingDetail: TLabel
+        Left = 16
+        Height = 14
+        Top = 44
+        Width = 388
+        Alignment = taCenter
+        AutoSize = False
+        Caption = 'Computing 2048x2048 elevation heightfield, slopes & LOS masks'
+        Font.Color = 15918810
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        ParentColor = False
+        ParentFont = False
+      end
+      object pbLoading: TProgressBar
+        Left = 24
+        Height = 18
+        Top = 74
+        Width = 372
+        Position = 50
+        Smooth = True
+        TabOrder = 0
+      end
+    end
+    object pnlMainMenuOverlay: TPanel
+      Left = 28
+      Height = 500
+      Top = 36
+      Width = 680
+      BevelOuter = bvNone
+      ClientHeight = 500
+      ClientWidth = 680
+      Color = 2826522
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 1
+      Visible = False
+      object lblMenuHeader: TLabel
+        Left = 20
+        Height = 22
+        Top = 16
+        Width = 460
+        Caption = 'REGOLITH COMMAND - DIRECTOR OPERATIONS CONSOLE'
+        Font.Color = 15247424
+        Font.Height = -18
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object lblDirectorStats: TLabel
+        Left = 20
+        Height = 14
+        Top = 44
+        Width = 441
+        Caption = 'CALLSIGN: DIRECTOR-01 | RESEARCH PTS: 0 RP | SOLS OPERATED: 0.0'
+        Font.Color = 6867000
+        Font.Height = -12
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object lstScenarios: TListBox
+        Left = 20
+        Height = 220
+        Top = 70
+        Width = 640
+        BorderStyle = bsNone
+        Color = 3555366
+        Font.Color = 15918810
+        Font.Height = -12
+        Font.Name = 'Consolas'
+        ItemHeight = 18
+        ParentFont = False
+        TabOrder = 0
+        OnSelectionChange = lstScenariosSelectionChange
+      end
+      object lblScenarioDesc: TLabel
+        Left = 20
+        Height = 76
+        Top = 300
+        Width = 640
+        AutoSize = False
+        Caption = 'Select a planetary sector expedition from the campaign manifest.'
+        Font.Color = 15918810
+        Font.Height = -12
+        Font.Name = 'Consolas'
+        ParentColor = False
+        ParentFont = False
+        WordWrap = True
+      end
+      object btnLaunchMission: TButton
+        Left = 20
+        Height = 36
+        Top = 392
+        Width = 220
+        Caption = 'DEPLOY ROVER TO SECTOR'
+        Font.Height = -12
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentFont = False
+        TabOrder = 1
+        OnClick = btnLaunchMissionClick
+      end
+      object btnContinueAutosave: TButton
+        Left = 250
+        Height = 36
+        Top = 392
+        Width = 200
+        Caption = 'RESUME CHECKPOINT'
+        Font.Height = -12
+        Font.Name = 'Consolas'
+        ParentFont = False
+        TabOrder = 2
+        OnClick = btnContinueAutosaveClick
+      end
+      object btnMenuUpgrades: TButton
+        Left = 460
+        Height = 36
+        Top = 392
+        Width = 200
+        Caption = 'R&D SUBSYSTEM UPGRADES'
+        Font.Height = -12
+        Font.Name = 'Consolas'
+        ParentFont = False
+        TabOrder = 3
+        OnClick = btnOpenUpgradesClick
+      end
+      object btnMenuSaveLoad: TButton
+        Left = 20
+        Height = 32
+        Top = 440
+        Width = 220
+        Caption = 'MISSION ARCHIVE / SAVES'
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        ParentFont = False
+        TabOrder = 4
+        OnClick = btnOpenSaveLoadClick
+      end
+      object btnExitApp: TButton
+        Left = 520
+        Height = 32
+        Top = 440
+        Width = 140
+        Caption = 'EXIT CONSOLE'
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        ParentFont = False
+        TabOrder = 5
+        OnClick = btnExitAppClick
+      end
+    end
+    object pnlSummaryOverlay: TPanel
+      Left = 98
+      Height = 420
+      Top = 76
+      Width = 540
+      BevelOuter = bvLowered
+      ClientHeight = 420
+      ClientWidth = 540
+      Color = 2826522
+      ParentBackground = False
+      ParentColor = False
+      TabOrder = 2
+      Visible = False
+      object lblSummaryOutcome: TLabel
+        Left = 20
+        Height = 20
+        Top = 18
+        Width = 500
+        Alignment = taCenter
+        AutoSize = False
+        Caption = 'MISSION SUMMARY REPORT'
+        Font.Color = 6867000
+        Font.Height = -16
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object lblSummaryRank: TLabel
+        Left = 20
+        Height = 18
+        Top = 46
+        Width = 500
+        Alignment = taCenter
+        AutoSize = False
+        Caption = 'SCORE: 0 / 1000  |  RANK: UNRANKED'
+        Font.Color = 15247424
+        Font.Height = -14
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object lblSummaryBreakdown: TLabel
+        Left = 28
+        Height = 224
+        Top = 80
+        Width = 484
+        AutoSize = False
+        Caption = 'Science: 0/400'#13#10'Time & Energy: 0/250'#13#10'Hardware: 0/200'#13#10'Navigation Discipline: 0/150'
+        Font.Color = 15918810
+        Font.Height = -12
+        Font.Name = 'Consolas'
+        ParentColor = False
+        ParentFont = False
+        WordWrap = True
+      end
+      object lblSummaryResearchPts: TLabel
+        Left = 20
+        Height = 18
+        Top = 316
+        Width = 500
+        Alignment = taCenter
+        AutoSize = False
+        Caption = 'RESEARCH POINTS EARNED: +0 RP'
+        Font.Color = 6867000
+        Font.Height = -14
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentColor = False
+        ParentFont = False
+      end
+      object btnSummaryRetry: TButton
+        Left = 24
+        Height = 36
+        Top = 356
+        Width = 152
+        Caption = 'RETRY SECTOR'
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentFont = False
+        TabOrder = 0
+        OnClick = btnSummaryRetryClick
+      end
+      object btnSummaryNextSector: TButton
+        Left = 194
+        Height = 36
+        Top = 356
+        Width = 152
+        Caption = 'NEXT SECTOR'
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        Font.Style = [fsBold]
+        ParentFont = False
+        TabOrder = 1
+        OnClick = btnSummaryNextSectorClick
+      end
+      object btnSummaryMenu: TButton
+        Left = 364
+        Height = 36
+        Top = 356
+        Width = 152
+        Caption = 'SECTOR MANIFEST'
+        Font.Height = -11
+        Font.Name = 'Consolas'
+        ParentFont = False
+        TabOrder = 2
+        OnClick = btnSummaryMenuClick
+      end
+    end
+  end
+  object tmrRenderLoop: TTimer
+    Enabled = False
+    Interval = 16
+    OnTimer = tmrRenderLoopTimer
+    Left = 340
+    Top = 84
+  end
+  object MainMenu1: TMainMenu
+    Left = 439
+    Top = 411
+    object MenuItem1: TMenuItem
+      Caption = 'Application'
+      object mnTerminate: TMenuItem
+        Caption = 'Exit'
+      end
+    end
+    object MenuItem2: TMenuItem
+      Caption = 'Help'
+      object MenuItem3: TMenuItem
+        Caption = 'Tutorial ID'
+      end
+      object mnHelp: TMenuItem
+        Caption = 'Tutorial EN'
+      end
+      object Separator1: TMenuItem
+        Caption = '-'
+      end
+      object mnAbout: TMenuItem
+        Caption = 'About Me'
+      end
+    end
+  end
+end
