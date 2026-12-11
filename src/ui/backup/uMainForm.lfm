@@ -1611,6 +1611,7 @@ object MainForm: TMainForm
       end
       object mnAbout: TMenuItem
         Caption = 'About Me'
+        OnClick = mnAboutClick
       end
     end
   end

@@ -16,6 +16,7 @@ uses
   StdCtrls,
   ComCtrls,
   ExtCtrls,
+  UnitAbout,
   LCLType, Menus,
   uAppConsts,
   uAppTypes,
@@ -209,6 +210,7 @@ type
     procedure FormKeyDown(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure FormKeyUp(Sender: TObject; var Key: Word; Shift: TShiftState);
     procedure lstScenariosSelectionChange(Sender: TObject; User: Boolean);
+    procedure mnAboutClick( Sender: TObject) ;
     procedure pbMapViewportDblClick(Sender: TObject);
     procedure pbMapViewportMouseDown(Sender: TObject; Button: TMouseButton;
       Shift: TShiftState; X, Y: Integer);
@@ -1627,6 +1629,11 @@ begin
     btnLaunchMission.Caption := Format('DEPLOY TO SECTOR %2.2d', [Scen.SectorIndex])
   else
     btnLaunchMission.Caption := 'SECTOR LOCKED (CLEAR PREV)';
+end;
+
+procedure TMainForm.mnAboutClick( Sender: TObject) ;
+begin
+  FormAbout.ShowModal ;
 end;
 
 procedure TMainForm.btnLaunchMissionClick(Sender: TObject);
