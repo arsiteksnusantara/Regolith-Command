@@ -36,5 +36,3 @@ Bertindak sebagai koordinator armada kecil (2–3 unit) kendaraan berat pemadam 
 
 
 ---
-
-Dari ketiga konsep di atas, mana yang paling menarik untuk dieksplorasi lebih lanjut—misalnya dibuatkan rancangan *core loop* dan daftar perubahan modul simulasi agar bisa memanfaatkan ulang sebagian besar arsitektur *engine* yang sudah Anda bangun?
