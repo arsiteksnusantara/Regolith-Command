@@ -2,6 +2,9 @@
 
 A tactical, real-time planetary rover exploration and survival simulator built for Win32 in Free Pascal / Lazarus. Step into the role of Mission Operations Director and command the **RC-6X Pathfinder** across five increasingly hostile planetary sectors under realistic signal latency, energy budgets, and cryogenic nights.
 
+<img width="817" height="428" alt="image" src="https://github.com/user-attachments/assets/b5117383-cc78-4032-acb5-505adc34516f" />
+
+
 ## Key Features
 
 * **Delayed RF Command Pipeline:** Plot multi-waypoint routes and subsystem directives as drafts, uplink them through simulated RF latency (3s–18s), and monitor execution via a live command queue.
