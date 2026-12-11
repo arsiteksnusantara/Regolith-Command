@@ -9,19 +9,19 @@
         <Filename Value="RegolithCommand.lpr"/>
         <IsPartOfProject Value="True"/>
         <TopLine Value="32"/>
-        <CursorPos Y="58"/>
-        <UsageCount Value="29"/>
+        <CursorPos Y="59"/>
+        <UsageCount Value="35"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="src\audio\bass.pas"/>
         <IsPartOfProject Value="True"/>
-        <UsageCount Value="29"/>
+        <UsageCount Value="35"/>
       </Unit>
       <Unit>
         <Filename Value="src\audio\uAudioManager.pas"/>
         <IsPartOfProject Value="True"/>
-        <UsageCount Value="29"/>
+        <UsageCount Value="35"/>
       </Unit>
       <Unit>
         <Filename Value="src\core\uAppConsts.pas"/>
@@ -29,36 +29,36 @@
         <EditorIndex Value="2"/>
         <TopLine Value="208"/>
         <CursorPos X="5" Y="235"/>
-        <UsageCount Value="29"/>
+        <UsageCount Value="35"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="src\core\uAppTypes.pas"/>
         <IsPartOfProject Value="True"/>
-        <UsageCount Value="29"/>
+        <UsageCount Value="35"/>
       </Unit>
       <Unit>
         <Filename Value="src\core\uCommandQueue.pas"/>
         <IsPartOfProject Value="True"/>
-        <EditorIndex Value="15"/>
+        <EditorIndex Value="16"/>
         <CursorPos X="18"/>
-        <UsageCount Value="29"/>
+        <UsageCount Value="35"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="src\core\uHighResTimer.pas"/>
         <IsPartOfProject Value="True"/>
-        <UsageCount Value="29"/>
+        <UsageCount Value="35"/>
       </Unit>
       <Unit>
         <Filename Value="src\core\uRingBuffer.pas"/>
         <IsPartOfProject Value="True"/>
-        <UsageCount Value="29"/>
+        <UsageCount Value="35"/>
       </Unit>
       <Unit>
         <Filename Value="src\core\uSimSnapshot.pas"/>
         <IsPartOfProject Value="True"/>
-        <UsageCount Value="29"/>
+        <UsageCount Value="35"/>
       </Unit>
       <Unit>
         <Filename Value="src\persistence\uConfigManager.pas"/>
@@ -66,7 +66,7 @@
         <EditorIndex Value="7"/>
         <TopLine Value="983"/>
         <CursorPos X="5" Y="1010"/>
-        <UsageCount Value="29"/>
+        <UsageCount Value="35"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -75,18 +75,18 @@
         <EditorIndex Value="5"/>
         <TopLine Value="459"/>
         <CursorPos X="2" Y="564"/>
-        <UsageCount Value="29"/>
+        <UsageCount Value="35"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="src\render\uMapRenderer.pas"/>
         <IsPartOfProject Value="True"/>
-        <UsageCount Value="29"/>
+        <UsageCount Value="35"/>
       </Unit>
       <Unit>
         <Filename Value="src\render\uOverlayCache.pas"/>
         <IsPartOfProject Value="True"/>
-        <UsageCount Value="29"/>
+        <UsageCount Value="35"/>
       </Unit>
       <Unit>
         <Filename Value="src\render\uTelemetryGraph.pas"/>
@@ -94,7 +94,7 @@
         <EditorIndex Value="4"/>
         <TopLine Value="485"/>
         <CursorPos X="53" Y="504"/>
-        <UsageCount Value="29"/>
+        <UsageCount Value="35"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -103,22 +103,21 @@
         <EditorIndex Value="6"/>
         <TopLine Value="249"/>
         <CursorPos X="34" Y="267"/>
-        <UsageCount Value="29"/>
+        <UsageCount Value="35"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="src\render\uViewportCamera.pas"/>
         <IsPartOfProject Value="True"/>
-        <UsageCount Value="29"/>
+        <UsageCount Value="35"/>
       </Unit>
       <Unit>
         <Filename Value="src\sim\uAnomalyManager.pas"/>
         <IsPartOfProject Value="True"/>
-        <IsVisibleTab Value="True"/>
         <EditorIndex Value="13"/>
-        <TopLine Value="606"/>
+        <TopLine Value="228"/>
         <CursorPos X="5" Y="633"/>
-        <UsageCount Value="29"/>
+        <UsageCount Value="35"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -127,7 +126,7 @@
         <EditorIndex Value="10"/>
         <TopLine Value="398"/>
         <CursorPos X="5" Y="425"/>
-        <UsageCount Value="29"/>
+        <UsageCount Value="35"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -136,13 +135,13 @@
         <EditorIndex Value="12"/>
         <TopLine Value="271"/>
         <CursorPos X="5" Y="298"/>
-        <UsageCount Value="29"/>
+        <UsageCount Value="35"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="src\sim\uPowerThermal.pas"/>
         <IsPartOfProject Value="True"/>
-        <UsageCount Value="29"/>
+        <UsageCount Value="35"/>
       </Unit>
       <Unit>
         <Filename Value="src\sim\uRoverKinematics.pas"/>
@@ -150,7 +149,7 @@
         <EditorIndex Value="9"/>
         <TopLine Value="486"/>
         <CursorPos X="5" Y="513"/>
-        <UsageCount Value="29"/>
+        <UsageCount Value="35"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -159,13 +158,13 @@
         <EditorIndex Value="8"/>
         <TopLine Value="1695"/>
         <CursorPos X="5" Y="1722"/>
-        <UsageCount Value="29"/>
+        <UsageCount Value="35"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="src\sim\uSimThread.pas"/>
         <IsPartOfProject Value="True"/>
-        <UsageCount Value="29"/>
+        <UsageCount Value="35"/>
       </Unit>
       <Unit>
         <Filename Value="src\sim\uTerrainMap.pas"/>
@@ -173,13 +172,13 @@
         <EditorIndex Value="11"/>
         <TopLine Value="844"/>
         <CursorPos X="5" Y="871"/>
-        <UsageCount Value="29"/>
+        <UsageCount Value="35"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="src\ui\uCanvasInput.pas"/>
         <IsPartOfProject Value="True"/>
-        <UsageCount Value="29"/>
+        <UsageCount Value="35"/>
       </Unit>
       <Unit>
         <Filename Value="src\ui\uHUDUpdater.pas"/>
@@ -187,7 +186,7 @@
         <EditorIndex Value="3"/>
         <TopLine Value="632"/>
         <CursorPos X="5" Y="634"/>
-        <UsageCount Value="29"/>
+        <UsageCount Value="35"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -197,28 +196,41 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <EditorIndex Value="1"/>
-        <TopLine Value="2133"/>
-        <CursorPos X="5" Y="2163"/>
-        <UsageCount Value="29"/>
+        <TopLine Value="1634"/>
+        <CursorPos Y="1634"/>
+        <UsageCount Value="35"/>
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="src\ui\uUIStateMachine.pas"/>
         <IsPartOfProject Value="True"/>
-        <UsageCount Value="29"/>
+        <UsageCount Value="35"/>
       </Unit>
       <Unit>
         <Filename Value="src\ui\uMainForm.lfm"/>
-        <EditorIndex Value="14"/>
+        <EditorIndex Value="15"/>
         <TopLine Value="61"/>
         <CursorPos X="28" Y="61"/>
-        <UsageCount Value="13"/>
+        <UsageCount Value="16"/>
         <Loaded Value="True"/>
         <DefaultSyntaxHighlighter Value="LFM"/>
       </Unit>
+      <Unit>
+        <Filename Value="src\ui\unitabout.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormAbout"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="UnitAbout"/>
+        <IsVisibleTab Value="True"/>
+        <EditorIndex Value="14"/>
+        <UsageCount Value="21"/>
+        <Loaded Value="True"/>
+        <LoadedDesigner Value="True"/>
+      </Unit>
     </Units>
-    <JumpHistory HistoryIndex="27">
+    <JumpHistory HistoryIndex="29">
       <Position>
         <Filename Value="src\ui\uMainForm.lfm"/>
       </Position>
@@ -329,6 +341,14 @@
       <Position>
         <Filename Value="src\sim\uAnomalyManager.pas"/>
         <Caret Line="12" Column="68"/>
+      </Position>
+      <Position>
+        <Filename Value="src\ui\uMainForm.pas"/>
+        <Caret Line="2169" Column="5" TopLine="2143"/>
+      </Position>
+      <Position>
+        <Filename Value="src\ui\uMainForm.pas"/>
+        <Caret Line="19" Column="13" TopLine="10"/>
       </Position>
     </JumpHistory>
     <RunParams>

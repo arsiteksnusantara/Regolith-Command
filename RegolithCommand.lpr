@@ -35,7 +35,7 @@ uses
   uUIStateMachine,
   uCanvasInput,
   uHUDUpdater,
-  uMainForm;
+  uMainForm, UnitAbout;
 
 {$R *.res}
 
@@ -54,6 +54,7 @@ begin
 
   // Alokasi form utama dan eksekusi message loop utama Windows
   Application.CreateForm(TMainForm, MainForm);
+  Application.CreateForm( TFormAbout, FormAbout) ;
   Application.Run;
 end.
 
