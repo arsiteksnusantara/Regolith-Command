@@ -352,13 +352,13 @@ begin
 
       if NormR < 0.85 then
       begin
-        // Smooth parabolic crater bowl
+        // Smooth parabolic crater bowl meeting inner wall continuously at 0.35 * ARimHeight
         T := NormR / 0.85;
-        DeltaH := -ADepth * (1.0 - T * T) + ARimHeight * (T * T * T);
+        DeltaH := -ADepth * (1.0 - T * T) + (ARimHeight * 0.35) * (T * T * T);
       end
       else if NormR < 1.0 then
       begin
-        // Steep inner wall climbing to crater rim peak
+        // Steep inner wall climbing smoothly to crater rim peak (1.0 * ARimHeight)
         T := (NormR - 0.85) / 0.15;
         DeltaH := ARimHeight * (0.35 + 0.65 * Smoothstep(T));
       end
@@ -404,11 +404,11 @@ begin
 
       R := Sqrt(Dist2);
       if R <= AInnerRadius then
-        Blend := 0.88
+        Blend := 0.96
       else
       begin
         T := (R - AInnerRadius) / (AOuterRadius - AInnerRadius);
-        Blend := 0.88 * (1.0 - Smoothstep(T));
+        Blend := 0.96 * (1.0 - Smoothstep(T));
       end;
 
       FElev[RowOffset + X] := FElev[RowOffset + X] + (TargetElev - FElev[RowOffset + X]) * Blend;
@@ -513,7 +513,7 @@ begin
       if (SlopeDeg >= 19.0) or ((ElevNorm > 0.72) and (NSand < 0.55)) then
         FSurface[Idx] := Byte(tsBedrock)
       // Loose aeolian sand accumulates in basins and sheltered flats
-      else if (NSand + (1.0 - ElevNorm) * 0.18 > SandThresh) and (SlopeDeg < 26.0) then
+      else if (NSand + (1.0 - ElevNorm) * 0.18 > SandThresh) then
         FSurface[Idx] := Byte(tsLooseSand)
       else
         FSurface[Idx] := Byte(tsCompactRegolith);
@@ -869,4 +869,3 @@ begin
 end;
 
 end.
-

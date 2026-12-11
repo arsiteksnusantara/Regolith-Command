@@ -192,7 +192,7 @@ begin
   FillChar(FHazards, SizeOf(FHazards), 0);
 
   // Scale hazard density with campaign sector index while staying within fixed array cap
-  TargetCount := EnsureRange(24 + FScenario.SectorIndex * 8, 24, MAX_HIDDEN_HAZARDS);
+  TargetCount := Min(MAX_HIDDEN_HAZARDS, Max(1, 24 + FScenario.SectorIndex * 8));
   CorridorCount := Min(TargetCount div 2, FScenario.SiteCount * 5);
 
   // 1. Place tactical hazards along plausible routes between landing site and science targets
@@ -576,7 +576,8 @@ begin
     ColdSeverity := EnsureRange(
       (FSpecs.ActuatorJamTempC - ARover.CoreTempC) / 35.0, 0.05, 1.0
     );
-    MinuteProb := EnsureRange(0.02 + 0.08 * WearSeverity * ColdSeverity, 0.02, 0.12);
+    // Balanced 0.8%..5.0% per sim minute so cold/worn driving is risky without feeling spammy
+    MinuteProb := EnsureRange(0.008 + 0.042 * WearSeverity * ColdSeverity, 0.008, 0.05);
 
     if RandFloat < MinuteProb then
     begin
@@ -612,16 +613,21 @@ begin
 end;
 
 procedure TAnomalyManager.ExportToSnapshot(var ASnap: TSimSnapshot); inline;
+var
+  Count: Integer;
 begin
-  ASnap.HazardCount := FHazardCount;
-  if FHazardCount > 0 then
-    Move(FHazards[0], ASnap.Hazards[0], FHazardCount * SizeOf(THiddenHazard));
+  Count := Min(FHazardCount, MAX_HIDDEN_HAZARDS);
+  ASnap.HazardCount := Count;
+  if Count > 0 then
+    Move(FHazards[0], ASnap.Hazards[0], Count * SizeOf(THiddenHazard));
 end;
 
 function TAnomalyManager.GetHazard(AIndex: Integer): THiddenHazard; inline;
 begin
-  Result := FHazards[AIndex];
+  if (AIndex >= 0) and (AIndex < FHazardCount) then
+    Result := FHazards[AIndex]
+  else
+    FillChar(Result, SizeOf(THiddenHazard), 0);
 end;
 
 end.
-

@@ -198,7 +198,8 @@ begin
     AScore.ScienceScore := 0;
 
   // 2. Time & Energy Efficiency (0..250 = 150 Time + 100 Energy, 25% weight)
-  if AOutcome = moFailTimeout then
+  if AOutcome in [moFailThermal, moFailRollover, moFailStructural,
+                  moFailImmobilized, moFailTimeout] then
     AScore.TimeScore := 0
   else
   begin
@@ -234,7 +235,7 @@ begin
   ChassisRatio := EnsureRange(Double(ARover.ChassisIntegrityPct) * 0.01, 0.0, 1.0);
   AScore.ChassisScore := EnsureRange(Round(ChassisRatio * SCORE_MAX_CHASSIS_SUB), 0, SCORE_MAX_CHASSIS_SUB);
 
-  CapLossFrac := Max(0.0, 1.0 - (ARover.BatteryMaxCapWh / FInitBatteryMaxWh));
+  CapLossFrac := Max(0.0, 1.0 - (ARover.BatteryMaxCapWh / Max(100.0, FInitBatteryMaxWh)));
   BatHealthRatio := EnsureRange(1.0 - (CapLossFrac / BATTERY_HEALTH_LOSS_SPAN), 0.0, 1.0);
   AScore.BatteryHealthScore := EnsureRange(Round(BatHealthRatio * SCORE_MAX_BAT_SUB), 0, SCORE_MAX_BAT_SUB);
 
@@ -295,4 +296,3 @@ begin
 end;
 
 end.
-

@@ -686,6 +686,8 @@ end;
 procedure TSimEngine.SetPaused(APaused: Boolean);
 begin
   FTargetPaused := APaused;
+  if (not APaused) and (FTargetTimeWarp <= 0) then
+    FTargetTimeWarp := 1;
   FDirtySnapshot := True;
 end;
 
@@ -745,6 +747,7 @@ begin
     Inc(FEnv.CurrentSol);
     if FEnv.CurrentSol > FEnv.MaxSols then
     begin
+      FEnv.CurrentSol := FEnv.MaxSols;
       TriggerTerminalOutcome(moFailTimeout, 'Mission deadline expired: Maximum Sol limit exceeded.');
       Exit;
     end;
@@ -809,8 +812,8 @@ begin
           FRover.HeaterLevel := THeaterLevel(EnsureRange(Cmd.ParamInt, Ord(Low(THeaterLevel)), Ord(High(THeaterLevel))));
           case FRover.HeaterLevel of
             hlOff:    EmitLog(lsInfo, 'Thermal heater switched OFF.');
-            hlLevel1: EmitLog(lsInfo, 'Thermal heater set to LEVEL 1 (30 W).');
-            hlLevel2: EmitLog(lsInfo, 'Thermal heater set to LEVEL 2 (60 W).');
+            hlLevel1: EmitLog(lsInfo, Format('Thermal heater set to LEVEL 1 (%.0f W).', [FSpecs.HeaterL1W]));
+            hlLevel2: EmitLog(lsInfo, Format('Thermal heater set to LEVEL 2 (%.0f W).', [FSpecs.HeaterL2W]));
           end;
           FCommandQueue.FinishActiveCommand(True);
           ResetActiveCommandTracking;
@@ -977,7 +980,10 @@ begin
               else
               begin
                 FActiveCmdSiteIdx := SiteIdx;
-                EmitLog(lsInfo, Format('Core drilling started at %s (30 min).', [FSites[SiteIdx].Name]));
+                // Resume partial drilling progress if previously interrupted by power loss
+                FActiveCmdElapsedSec := EnsureRange(FSites[SiteIdx].CollectProgressPct / 100.0, 0.0, 0.99) * FSpecs.DrillDurationSec;
+                EmitLog(lsInfo, Format('Core drilling started at %s (%.0f min).',
+                  [FSites[SiteIdx].Name, (FSpecs.DrillDurationSec - FActiveCmdElapsedSec) / 60.0]));
               end;
             end;
           end;
@@ -1051,7 +1057,10 @@ begin
               else
               begin
                 FActiveCmdSiteIdx := SiteIdx;
-                EmitLog(lsInfo, Format('Spectrometer scan started at %s (15 min).', [FSites[SiteIdx].Name]));
+                // Resume partial scan progress if previously interrupted by power loss
+                FActiveCmdElapsedSec := EnsureRange(FSites[SiteIdx].CollectProgressPct / 100.0, 0.0, 0.99) * FSpecs.SpecDurationSec;
+                EmitLog(lsInfo, Format('Spectrometer scan started at %s (%.0f min).',
+                  [FSites[SiteIdx].Name, (FSpecs.SpecDurationSec - FActiveCmdElapsedSec) / 60.0]));
               end;
             end;
           end;
@@ -1623,6 +1632,13 @@ begin
         FEnv.RadWarningActive := GetBoolDef(EnvObj, 'rad_warning', False);
         FEnv.RadBlackoutActive := GetBoolDef(EnvObj, 'rad_blackout', False);
         FEnv.RadEventRemSec := Single(Max(0.0, GetFloatDef(EnvObj, 'rad_event_rem_sec', 0.0)));
+
+        case FEnv.Weather of
+          wsDustStorm: FEnv.AtmosphericClarity := DUST_STORM_SOLAR_MULT;
+          wsDusty:     FEnv.AtmosphericClarity := 0.72;
+        else
+          FEnv.AtmosphericClarity := 1.0;
+        end;
       end;
 
       if Root.Find('scorer') is TJSONObject then
@@ -1704,4 +1720,3 @@ begin
 end;
 
 end.
-

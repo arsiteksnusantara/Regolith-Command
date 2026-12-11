@@ -57,7 +57,7 @@ type
 
     { Computes deterministic wheel slip percentage [0..100] from terrain, slope, pitch, and wear. }
     function ComputeSlipPct(ASurface: TTerrainSurface; ASlopeDeg, APitchDeg,
-      AIntegrityPct: Single): Single;
+      AIntegrityPct: Single; AIncludeHazardBonus: Boolean = True): Single;
 
     { Computes active drive motor power demand (W) from speed, rolling resistance, grade, and wear. }
     function ComputeMotorPowerW(ATargetSpeedMps: Single; ASurface: TTerrainSurface;
@@ -174,9 +174,10 @@ begin
 end;
 
 function TRoverKinematics.ComputeSlipPct(ASurface: TTerrainSurface;
-  ASlopeDeg, APitchDeg, AIntegrityPct: Single): Single;
+  ASlopeDeg, APitchDeg, AIntegrityPct: Single;
+  AIncludeHazardBonus: Boolean): Single;
 var
-  BaseSlip, ExcessDeg, UphillBonus, WearPenalty: Single;
+  BaseSlip, ExcessDeg, UphillBonus, WearPenalty, HazardBonus: Single;
 begin
   if ASlopeDeg < 0.0 then
     ASlopeDeg := 0.0;
@@ -226,13 +227,18 @@ begin
   else
     WearPenalty := 0.0;
 
-  Result := EnsureRange(BaseSlip + UphillBonus + WearPenalty + FHazardSlipBonus, 0.0, 100.0);
+  if AIncludeHazardBonus then
+    HazardBonus := FHazardSlipBonus
+  else
+    HazardBonus := 0.0;
+
+  Result := EnsureRange(BaseSlip + UphillBonus + WearPenalty + HazardBonus, 0.0, 100.0);
 end;
 
 function TRoverKinematics.ComputeMotorPowerW(ATargetSpeedMps: Single;
   ASurface: TTerrainSurface; APitchDeg, AIntegrityPct: Single): Single;
 var
-  SpeedRatio, RollRes, GradeMult, PowerW: Single;
+  SpeedRatio, RollRes, GradeMult, PowerW, MaxDriveW: Single;
 begin
   if ATargetSpeedMps <= 0.0001 then
   begin
@@ -263,7 +269,8 @@ begin
   if AIntegrityPct < FSpecs.DegradedThresholdPct then
     PowerW := PowerW * FSpecs.DegradedMotorPowerMult;
 
-  Result := EnsureRange(PowerW, 5.0, FSpecs.MaxSystemLoadW - FSpecs.AvionicsBaseLoadW);
+  MaxDriveW := Max(5.0, FSpecs.MaxSystemLoadW - FSpecs.AvionicsBaseLoadW);
+  Result := EnsureRange(PowerW, 5.0, MaxDriveW);
 end;
 
 function TRoverKinematics.StepNavigation(ATerrain: TTerrainMap;
@@ -356,7 +363,7 @@ begin
   if (not ARover.ActuatorJammed) and (Abs(AngleErr) > 55.0) then
     ClampedSpeed := ClampedSpeed * 0.35;
 
-  ARover.SlipPct := ComputeSlipPct(ARover.Surface, ARover.SlopeDeg, ARover.PitchDeg, ARover.ChassisIntegrityPct);
+  ARover.SlipPct := ComputeSlipPct(ARover.Surface, ARover.SlopeDeg, ARover.PitchDeg, ARover.ChassisIntegrityPct, True);
   TractionRatio := Max(0.0, 1.0 - (ARover.SlipPct * 0.01));
   ActualSpeed := ClampedSpeed * TractionRatio;
 
@@ -454,7 +461,7 @@ procedure TRoverKinematics.EstimateSegmentCost(ATerrain: TTerrainMap;
   out ADistM, AEstTimeSec, AEstEnergyWh, AMaxSlopeDeg: Single);
 var
   Steps, I: Integer;
-  StepLen, T, HeadingDeg, ClampedSpeed: Single;
+  StepLen, T, ClampedSpeed: Single;
   CurPos, NextPos: TVec2f;
   H0, H1, SlopeDeg, PitchDeg, SlipPct, EffSpeed, SegTime, MotorW: Single;
   Surface: TTerrainSurface;
@@ -468,7 +475,6 @@ begin
     Exit;
 
   ClampedSpeed := EnsureRange(ATargetSpeedMps, FSpecs.MinTargetSpeedMps, FSpecs.MaxTargetSpeedMps);
-  HeadingDeg := NormalizeAngle360(ArcTan2(AToPos.X - AFromPos.X, AToPos.Y - AFromPos.Y) * RAD_TO_DEG);
 
   // Sample every ~8 meters (capped at 48 samples for fast UI hover responsiveness)
   Steps := EnsureRange(Ceil(ADistM / 8.0), 1, 48);
@@ -490,8 +496,8 @@ begin
     PitchDeg := ArcTan((H1 - H0) / Max(0.5, StepLen)) * RAD_TO_DEG;
     Surface := ATerrain.GetSurface(NextPos.X, NextPos.Y);
 
-    // Estimate slip without transient hazard bonus
-    SlipPct := EnsureRange(ComputeSlipPct(Surface, SlopeDeg, PitchDeg, AIntegrityPct) - FHazardSlipBonus, 0.0, 95.0);
+    // Estimate slip cleanly without transient hazard bonus distortion
+    SlipPct := EnsureRange(ComputeSlipPct(Surface, SlopeDeg, PitchDeg, AIntegrityPct, False), 0.0, 95.0);
     EffSpeed := Max(0.01, ClampedSpeed * (1.0 - SlipPct * 0.01));
     SegTime := StepLen / EffSpeed;
 
@@ -502,11 +508,6 @@ begin
     CurPos := NextPos;
     H0 := H1;
   end;
-
-  // Silence unused hint on HeadingDeg if extended for solar-facing estimation later
-  if HeadingDeg < -999.0 then
-    AEstEnergyWh := AEstEnergyWh;
 end;
 
 end.
-

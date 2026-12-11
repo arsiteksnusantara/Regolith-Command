@@ -596,40 +596,40 @@ begin
     Root := TJSONObject(Data);
     FBaseRoverSpecs.ModelName := JsonGetStr(Root, 'rover_model', FBaseRoverSpecs.ModelName);
 
-    // Chassis parameters
+    // Chassis parameters (clamped to prevent inverted or fatal-on-spawn thresholds)
     Obj := JsonGetObj(Root, 'chassis');
     if Obj <> nil then
     begin
-      FBaseRoverSpecs.WheelCount := JsonGetInt(Obj, 'wheel_count', FBaseRoverSpecs.WheelCount);
-      FBaseRoverSpecs.MaxIntegrityPct := Single(JsonGetFloat(Obj, 'max_integrity_pct', FBaseRoverSpecs.MaxIntegrityPct));
-      FBaseRoverSpecs.DegradedThresholdPct := Single(JsonGetFloat(Obj, 'degraded_threshold_pct', FBaseRoverSpecs.DegradedThresholdPct));
-      FBaseRoverSpecs.DegradedMotorPowerMult := Single(JsonGetFloat(Obj, 'degraded_motor_power_mult', FBaseRoverSpecs.DegradedMotorPowerMult));
-      FBaseRoverSpecs.ActuatorJamIntegrityPct := Single(JsonGetFloat(Obj, 'actuator_jam_integrity_threshold_pct', FBaseRoverSpecs.ActuatorJamIntegrityPct));
-      FBaseRoverSpecs.ActuatorJamTempC := Single(JsonGetFloat(Obj, 'actuator_jam_temp_threshold_c', FBaseRoverSpecs.ActuatorJamTempC));
-      FBaseRoverSpecs.ActuatorRecalSec := Single(JsonGetFloat(Obj, 'actuator_recalibration_minutes', FBaseRoverSpecs.ActuatorRecalSec / 60.0) * 60.0);
-      FBaseRoverSpecs.SafeSlopeMaxDeg := Single(JsonGetFloat(Obj, 'safe_slope_max_deg', FBaseRoverSpecs.SafeSlopeMaxDeg));
-      FBaseRoverSpecs.HighSlipSlopeMinDeg := Single(JsonGetFloat(Obj, 'high_slip_slope_min_deg', FBaseRoverSpecs.HighSlipSlopeMinDeg));
-      FBaseRoverSpecs.RolloverSlopeDeg := Single(JsonGetFloat(Obj, 'rollover_slope_deg', FBaseRoverSpecs.RolloverSlopeDeg));
-      FBaseRoverSpecs.MaxDrillSlopeDeg := Single(JsonGetFloat(Obj, 'max_drill_slope_deg', FBaseRoverSpecs.MaxDrillSlopeDeg));
+      FBaseRoverSpecs.WheelCount := EnsureRange(JsonGetInt(Obj, 'wheel_count', FBaseRoverSpecs.WheelCount), 4, 8);
+      FBaseRoverSpecs.MaxIntegrityPct := Single(EnsureRange(JsonGetFloat(Obj, 'max_integrity_pct', FBaseRoverSpecs.MaxIntegrityPct), 50.0, 100.0));
+      FBaseRoverSpecs.DegradedThresholdPct := Single(EnsureRange(JsonGetFloat(Obj, 'degraded_threshold_pct', FBaseRoverSpecs.DegradedThresholdPct), 10.0, 80.0));
+      FBaseRoverSpecs.DegradedMotorPowerMult := Single(EnsureRange(JsonGetFloat(Obj, 'degraded_motor_power_mult', FBaseRoverSpecs.DegradedMotorPowerMult), 1.0, 2.5));
+      FBaseRoverSpecs.ActuatorJamIntegrityPct := Single(EnsureRange(JsonGetFloat(Obj, 'actuator_jam_integrity_threshold_pct', FBaseRoverSpecs.ActuatorJamIntegrityPct), 15.0, 90.0));
+      FBaseRoverSpecs.ActuatorJamTempC := Single(EnsureRange(JsonGetFloat(Obj, 'actuator_jam_temp_threshold_c', FBaseRoverSpecs.ActuatorJamTempC), -50.0, 10.0));
+      FBaseRoverSpecs.ActuatorRecalSec := Single(EnsureRange(JsonGetFloat(Obj, 'actuator_recalibration_minutes', FBaseRoverSpecs.ActuatorRecalSec / 60.0) * 60.0, 60.0, 3600.0));
+      FBaseRoverSpecs.SafeSlopeMaxDeg := Single(EnsureRange(JsonGetFloat(Obj, 'safe_slope_max_deg', FBaseRoverSpecs.SafeSlopeMaxDeg), 10.0, 25.0));
+      FBaseRoverSpecs.HighSlipSlopeMinDeg := Single(EnsureRange(JsonGetFloat(Obj, 'high_slip_slope_min_deg', FBaseRoverSpecs.HighSlipSlopeMinDeg), FBaseRoverSpecs.SafeSlopeMaxDeg + 1.0, 30.0));
+      FBaseRoverSpecs.RolloverSlopeDeg := Single(EnsureRange(JsonGetFloat(Obj, 'rollover_slope_deg', FBaseRoverSpecs.RolloverSlopeDeg), FBaseRoverSpecs.HighSlipSlopeMinDeg + 4.0, 45.0));
+      FBaseRoverSpecs.MaxDrillSlopeDeg := Single(EnsureRange(JsonGetFloat(Obj, 'max_drill_slope_deg', FBaseRoverSpecs.MaxDrillSlopeDeg), 5.0, 25.0));
     end;
 
     // Mobility parameters
     Obj := JsonGetObj(Root, 'mobility');
     if Obj <> nil then
     begin
-      FBaseRoverSpecs.MinTargetSpeedMps := Single(JsonGetFloat(Obj, 'min_target_speed_mps', FBaseRoverSpecs.MinTargetSpeedMps));
-      FBaseRoverSpecs.MaxTargetSpeedMps := Single(JsonGetFloat(Obj, 'max_target_speed_mps', FBaseRoverSpecs.MaxTargetSpeedMps));
-      FBaseRoverSpecs.NominalDrivePowerW := Single(JsonGetFloat(Obj, 'nominal_drive_power_w', FBaseRoverSpecs.NominalDrivePowerW));
-      FBaseRoverSpecs.HighSlipWearThresholdPct := Single(JsonGetFloat(Obj, 'high_slip_wear_threshold_pct', FBaseRoverSpecs.HighSlipWearThresholdPct));
-      FBaseRoverSpecs.WheelWearPer5MinPct := Single(JsonGetFloat(Obj, 'wheel_wear_pct_per_5min', FBaseRoverSpecs.WheelWearPer5MinPct));
-      FBaseRoverSpecs.LooseSandQuadSlipDeg := Single(JsonGetFloat(Obj, 'loose_sand_quadratic_slip_deg', FBaseRoverSpecs.LooseSandQuadSlipDeg));
+      FBaseRoverSpecs.MinTargetSpeedMps := Single(EnsureRange(JsonGetFloat(Obj, 'min_target_speed_mps', FBaseRoverSpecs.MinTargetSpeedMps), 0.02, 0.20));
+      FBaseRoverSpecs.MaxTargetSpeedMps := Single(EnsureRange(JsonGetFloat(Obj, 'max_target_speed_mps', FBaseRoverSpecs.MaxTargetSpeedMps), FBaseRoverSpecs.MinTargetSpeedMps + 0.05, 0.50));
+      FBaseRoverSpecs.NominalDrivePowerW := Single(EnsureRange(JsonGetFloat(Obj, 'nominal_drive_power_w', FBaseRoverSpecs.NominalDrivePowerW), 15.0, 180.0));
+      FBaseRoverSpecs.HighSlipWearThresholdPct := Single(EnsureRange(JsonGetFloat(Obj, 'high_slip_wear_threshold_pct', FBaseRoverSpecs.HighSlipWearThresholdPct), 15.0, 80.0));
+      FBaseRoverSpecs.WheelWearPer5MinPct := Single(EnsureRange(JsonGetFloat(Obj, 'wheel_wear_pct_per_5min', FBaseRoverSpecs.WheelWearPer5MinPct), 0.1, 10.0));
+      FBaseRoverSpecs.LooseSandQuadSlipDeg := Single(EnsureRange(JsonGetFloat(Obj, 'loose_sand_quadratic_slip_deg', FBaseRoverSpecs.LooseSandQuadSlipDeg), 5.0, 25.0));
 
       ResObj := JsonGetObj(Obj, 'terrain_rolling_resistance');
       if ResObj <> nil then
       begin
-        FBaseRoverSpecs.RollResBedrock := Single(JsonGetFloat(ResObj, 'bedrock', FBaseRoverSpecs.RollResBedrock));
-        FBaseRoverSpecs.RollResRegolith := Single(JsonGetFloat(ResObj, 'compact_regolith', FBaseRoverSpecs.RollResRegolith));
-        FBaseRoverSpecs.RollResLooseSand := Single(JsonGetFloat(ResObj, 'loose_sand', FBaseRoverSpecs.RollResLooseSand));
+        FBaseRoverSpecs.RollResBedrock := Single(EnsureRange(JsonGetFloat(ResObj, 'bedrock', FBaseRoverSpecs.RollResBedrock), 0.5, 3.0));
+        FBaseRoverSpecs.RollResRegolith := Single(EnsureRange(JsonGetFloat(ResObj, 'compact_regolith', FBaseRoverSpecs.RollResRegolith), 0.5, 4.0));
+        FBaseRoverSpecs.RollResLooseSand := Single(EnsureRange(JsonGetFloat(ResObj, 'loose_sand', FBaseRoverSpecs.RollResLooseSand), 1.0, 5.0));
       end;
     end;
 
@@ -637,40 +637,40 @@ begin
     Obj := JsonGetObj(Root, 'power');
     if Obj <> nil then
     begin
-      FBaseRoverSpecs.BatteryCapacityWh := Single(JsonGetFloat(Obj, 'battery_capacity_wh', FBaseRoverSpecs.BatteryCapacityWh));
-      FBaseRoverSpecs.BatteryCriticalPct := Single(JsonGetFloat(Obj, 'battery_critical_threshold_pct', FBaseRoverSpecs.BatteryCriticalPct));
-      FBaseRoverSpecs.BatteryDeepLossPct := Single(JsonGetFloat(Obj, 'battery_deep_discharge_loss_pct', FBaseRoverSpecs.BatteryDeepLossPct));
-      FBaseRoverSpecs.SolarPeakOutputW := Single(JsonGetFloat(Obj, 'solar_peak_output_w', FBaseRoverSpecs.SolarPeakOutputW));
-      FBaseRoverSpecs.SolarSlopeBonusMax := Single(JsonGetFloat(Obj, 'solar_slope_facing_bonus_max', FBaseRoverSpecs.SolarSlopeBonusMax));
-      FBaseRoverSpecs.DustMaxEffLoss := Single(JsonGetFloat(Obj, 'dust_max_efficiency_loss', FBaseRoverSpecs.DustMaxEffLoss));
-      FBaseRoverSpecs.DustAccumClearPerSol := Single(JsonGetFloat(Obj, 'dust_clear_accumulation_pct_per_sol', FBaseRoverSpecs.DustAccumClearPerSol));
-      FBaseRoverSpecs.DustStormAccumMult := Single(JsonGetFloat(Obj, 'dust_storm_accumulation_mult', FBaseRoverSpecs.DustStormAccumMult));
-      FBaseRoverSpecs.DustShedCleanPct := Single(JsonGetFloat(Obj, 'dust_vibration_clean_pct', FBaseRoverSpecs.DustShedCleanPct));
-      FBaseRoverSpecs.DustShedEnergyWh := Single(JsonGetFloat(Obj, 'dust_vibration_energy_wh', FBaseRoverSpecs.DustShedEnergyWh));
-      FBaseRoverSpecs.DustShedDurationSec := Single(JsonGetFloat(Obj, 'dust_vibration_duration_minutes', FBaseRoverSpecs.DustShedDurationSec / 60.0) * 60.0);
-      FBaseRoverSpecs.AvionicsBaseLoadW := Single(JsonGetFloat(Obj, 'avionics_base_load_w', FBaseRoverSpecs.AvionicsBaseLoadW));
-      FBaseRoverSpecs.MaxSystemLoadW := Single(JsonGetFloat(Obj, 'max_system_load_w', FBaseRoverSpecs.MaxSystemLoadW));
+      FBaseRoverSpecs.BatteryCapacityWh := Single(EnsureRange(JsonGetFloat(Obj, 'battery_capacity_wh', FBaseRoverSpecs.BatteryCapacityWh), 400.0, 5000.0));
+      FBaseRoverSpecs.BatteryCriticalPct := Single(EnsureRange(JsonGetFloat(Obj, 'battery_critical_threshold_pct', FBaseRoverSpecs.BatteryCriticalPct), 5.0, 30.0));
+      FBaseRoverSpecs.BatteryDeepLossPct := Single(EnsureRange(JsonGetFloat(Obj, 'battery_deep_discharge_loss_pct', FBaseRoverSpecs.BatteryDeepLossPct), 0.0, 15.0));
+      FBaseRoverSpecs.SolarPeakOutputW := Single(EnsureRange(JsonGetFloat(Obj, 'solar_peak_output_w', FBaseRoverSpecs.SolarPeakOutputW), 50.0, 600.0));
+      FBaseRoverSpecs.SolarSlopeBonusMax := Single(EnsureRange(JsonGetFloat(Obj, 'solar_slope_facing_bonus_max', FBaseRoverSpecs.SolarSlopeBonusMax), 0.0, 0.50));
+      FBaseRoverSpecs.DustMaxEffLoss := Single(EnsureRange(JsonGetFloat(Obj, 'dust_max_efficiency_loss', FBaseRoverSpecs.DustMaxEffLoss), 0.10, 0.95));
+      FBaseRoverSpecs.DustAccumClearPerSol := Single(EnsureRange(JsonGetFloat(Obj, 'dust_clear_accumulation_pct_per_sol', FBaseRoverSpecs.DustAccumClearPerSol), 0.0, 20.0));
+      FBaseRoverSpecs.DustStormAccumMult := Single(EnsureRange(JsonGetFloat(Obj, 'dust_storm_accumulation_mult', FBaseRoverSpecs.DustStormAccumMult), 1.0, 10.0));
+      FBaseRoverSpecs.DustShedCleanPct := Single(EnsureRange(JsonGetFloat(Obj, 'dust_vibration_clean_pct', FBaseRoverSpecs.DustShedCleanPct), 5.0, 100.0));
+      FBaseRoverSpecs.DustShedEnergyWh := Single(EnsureRange(JsonGetFloat(Obj, 'dust_vibration_energy_wh', FBaseRoverSpecs.DustShedEnergyWh), 1.0, 100.0));
+      FBaseRoverSpecs.DustShedDurationSec := Single(EnsureRange(JsonGetFloat(Obj, 'dust_vibration_duration_minutes', FBaseRoverSpecs.DustShedDurationSec / 60.0) * 60.0, 60.0, 3600.0));
+      FBaseRoverSpecs.AvionicsBaseLoadW := Single(EnsureRange(JsonGetFloat(Obj, 'avionics_base_load_w', FBaseRoverSpecs.AvionicsBaseLoadW), 5.0, 60.0));
+      FBaseRoverSpecs.MaxSystemLoadW := Single(EnsureRange(JsonGetFloat(Obj, 'max_system_load_w', FBaseRoverSpecs.MaxSystemLoadW), 100.0, 600.0));
     end;
 
     // Thermal parameters
     Obj := JsonGetObj(Root, 'thermal');
     if Obj <> nil then
     begin
-      FBaseRoverSpecs.MinTempC := Single(JsonGetFloat(Obj, 'min_temp_c', FBaseRoverSpecs.MinTempC));
-      FBaseRoverSpecs.MaxTempC := Single(JsonGetFloat(Obj, 'max_temp_c', FBaseRoverSpecs.MaxTempC));
-      FBaseRoverSpecs.SafeMinTempC := Single(JsonGetFloat(Obj, 'safe_min_temp_c', FBaseRoverSpecs.SafeMinTempC));
-      FBaseRoverSpecs.SafeMaxTempC := Single(JsonGetFloat(Obj, 'safe_max_temp_c', FBaseRoverSpecs.SafeMaxTempC));
-      FBaseRoverSpecs.DamageLowTempC := Single(JsonGetFloat(Obj, 'damage_low_temp_c', FBaseRoverSpecs.DamageLowTempC));
-      FBaseRoverSpecs.DamageHighTempC := Single(JsonGetFloat(Obj, 'damage_high_temp_c', FBaseRoverSpecs.DamageHighTempC));
-      FBaseRoverSpecs.FatalLowTempC := Single(JsonGetFloat(Obj, 'fatal_low_temp_c', FBaseRoverSpecs.FatalLowTempC));
-      FBaseRoverSpecs.FatalExposureSec := Single(JsonGetFloat(Obj, 'fatal_exposure_hours', FBaseRoverSpecs.FatalExposureSec / 3600.0) * 3600.0);
-      FBaseRoverSpecs.StormConvectionMult := Single(JsonGetFloat(Obj, 'storm_convection_cooling_mult', FBaseRoverSpecs.StormConvectionMult));
+      FBaseRoverSpecs.MinTempC := Single(EnsureRange(JsonGetFloat(Obj, 'min_temp_c', FBaseRoverSpecs.MinTempC), -100.0, -40.0));
+      FBaseRoverSpecs.MaxTempC := Single(EnsureRange(JsonGetFloat(Obj, 'max_temp_c', FBaseRoverSpecs.MaxTempC), 40.0, 100.0));
+      FBaseRoverSpecs.SafeMinTempC := Single(EnsureRange(JsonGetFloat(Obj, 'safe_min_temp_c', FBaseRoverSpecs.SafeMinTempC), -40.0, 10.0));
+      FBaseRoverSpecs.SafeMaxTempC := Single(EnsureRange(JsonGetFloat(Obj, 'safe_max_temp_c', FBaseRoverSpecs.SafeMaxTempC), 20.0, 65.0));
+      FBaseRoverSpecs.DamageLowTempC := Single(EnsureRange(JsonGetFloat(Obj, 'damage_low_temp_c', FBaseRoverSpecs.DamageLowTempC), -60.0, FBaseRoverSpecs.SafeMinTempC));
+      FBaseRoverSpecs.DamageHighTempC := Single(EnsureRange(JsonGetFloat(Obj, 'damage_high_temp_c', FBaseRoverSpecs.DamageHighTempC), FBaseRoverSpecs.SafeMaxTempC, 80.0));
+      FBaseRoverSpecs.FatalLowTempC := Single(EnsureRange(JsonGetFloat(Obj, 'fatal_low_temp_c', FBaseRoverSpecs.FatalLowTempC), -80.0, FBaseRoverSpecs.DamageLowTempC));
+      FBaseRoverSpecs.FatalExposureSec := Single(EnsureRange(JsonGetFloat(Obj, 'fatal_exposure_hours', FBaseRoverSpecs.FatalExposureSec / 3600.0) * 3600.0, 600.0, 28800.0));
+      FBaseRoverSpecs.StormConvectionMult := Single(EnsureRange(JsonGetFloat(Obj, 'storm_convection_cooling_mult', FBaseRoverSpecs.StormConvectionMult), 1.0, 5.0));
 
       SubObj := JsonGetObj(Obj, 'heater_levels_w');
       if SubObj <> nil then
       begin
-        FBaseRoverSpecs.HeaterL1W := Single(JsonGetFloat(SubObj, 'level_1', FBaseRoverSpecs.HeaterL1W));
-        FBaseRoverSpecs.HeaterL2W := Single(JsonGetFloat(SubObj, 'level_2', FBaseRoverSpecs.HeaterL2W));
+        FBaseRoverSpecs.HeaterL1W := Single(EnsureRange(JsonGetFloat(SubObj, 'level_1', FBaseRoverSpecs.HeaterL1W), 10.0, 100.0));
+        FBaseRoverSpecs.HeaterL2W := Single(EnsureRange(JsonGetFloat(SubObj, 'level_2', FBaseRoverSpecs.HeaterL2W), FBaseRoverSpecs.HeaterL1W, 180.0));
       end;
     end;
 
@@ -681,35 +681,35 @@ begin
       SubObj := JsonGetObj(Obj, 'lidar');
       if SubObj <> nil then
       begin
-        FBaseRoverSpecs.LidarPowerW := Single(JsonGetFloat(SubObj, 'power_w', FBaseRoverSpecs.LidarPowerW));
-        FBaseRoverSpecs.LidarRangeM := Single(JsonGetFloat(SubObj, 'detection_range_m', FBaseRoverSpecs.LidarRangeM));
+        FBaseRoverSpecs.LidarPowerW := Single(EnsureRange(JsonGetFloat(SubObj, 'power_w', FBaseRoverSpecs.LidarPowerW), 5.0, 60.0));
+        FBaseRoverSpecs.LidarRangeM := Single(EnsureRange(JsonGetFloat(SubObj, 'detection_range_m', FBaseRoverSpecs.LidarRangeM), 10.0, 120.0));
       end;
 
       SubObj := JsonGetObj(Obj, 'core_drill');
       if SubObj <> nil then
       begin
-        FBaseRoverSpecs.DrillPowerW := Single(JsonGetFloat(SubObj, 'power_w', FBaseRoverSpecs.DrillPowerW));
-        FBaseRoverSpecs.DrillDurationSec := Single(JsonGetFloat(SubObj, 'duration_minutes', FBaseRoverSpecs.DrillDurationSec / 60.0) * 60.0);
+        FBaseRoverSpecs.DrillPowerW := Single(EnsureRange(JsonGetFloat(SubObj, 'power_w', FBaseRoverSpecs.DrillPowerW), 15.0, 150.0));
+        FBaseRoverSpecs.DrillDurationSec := Single(EnsureRange(JsonGetFloat(SubObj, 'duration_minutes', FBaseRoverSpecs.DrillDurationSec / 60.0) * 60.0, 60.0, 7200.0));
       end;
 
       SubObj := JsonGetObj(Obj, 'spectrometer');
       if SubObj <> nil then
       begin
-        FBaseRoverSpecs.SpecPowerW := Single(JsonGetFloat(SubObj, 'power_w', FBaseRoverSpecs.SpecPowerW));
-        FBaseRoverSpecs.SpecDurationSec := Single(JsonGetFloat(SubObj, 'duration_minutes', FBaseRoverSpecs.SpecDurationSec / 60.0) * 60.0);
+        FBaseRoverSpecs.SpecPowerW := Single(EnsureRange(JsonGetFloat(SubObj, 'power_w', FBaseRoverSpecs.SpecPowerW), 10.0, 100.0));
+        FBaseRoverSpecs.SpecDurationSec := Single(EnsureRange(JsonGetFloat(SubObj, 'duration_minutes', FBaseRoverSpecs.SpecDurationSec / 60.0) * 60.0, 60.0, 7200.0));
       end;
 
       SubObj := JsonGetObj(Obj, 'comm_radio');
       if SubObj <> nil then
       begin
-        FBaseRoverSpecs.CommRadioPowerW := Single(JsonGetFloat(SubObj, 'power_w', FBaseRoverSpecs.CommRadioPowerW));
-        FBaseRoverSpecs.MaxUplinkMbPerMin := Single(JsonGetFloat(SubObj, 'max_uplink_mb_per_min', FBaseRoverSpecs.MaxUplinkMbPerMin));
-        FBaseRoverSpecs.SignalCutoffDbm := Single(JsonGetFloat(SubObj, 'signal_cutoff_dbm', FBaseRoverSpecs.SignalCutoffDbm));
+        FBaseRoverSpecs.CommRadioPowerW := Single(EnsureRange(JsonGetFloat(SubObj, 'power_w', FBaseRoverSpecs.CommRadioPowerW), 15.0, 180.0));
+        FBaseRoverSpecs.MaxUplinkMbPerMin := Single(EnsureRange(JsonGetFloat(SubObj, 'max_uplink_mb_per_min', FBaseRoverSpecs.MaxUplinkMbPerMin), 0.2, 20.0));
+        FBaseRoverSpecs.SignalCutoffDbm := Single(EnsureRange(JsonGetFloat(SubObj, 'signal_cutoff_dbm', FBaseRoverSpecs.SignalCutoffDbm), -120.0, -70.0));
       end;
 
       SubObj := JsonGetObj(Obj, 'storage');
       if SubObj <> nil then
-        FBaseRoverSpecs.MaxScienceMemoryMb := Single(JsonGetFloat(SubObj, 'max_science_memory_mb', FBaseRoverSpecs.MaxScienceMemoryMb));
+        FBaseRoverSpecs.MaxScienceMemoryMb := Single(EnsureRange(JsonGetFloat(SubObj, 'max_science_memory_mb', FBaseRoverSpecs.MaxScienceMemoryMb), 128.0, 4096.0));
     end;
 
     // Upgrades catalog
@@ -727,7 +727,7 @@ begin
         FillChar(FUpgrades[FUpgradeCount], SizeOf(TUpgradeItem), 0);
         FUpgrades[FUpgradeCount].Id := JsonGetStr(ItemObj, 'id', '');
         FUpgrades[FUpgradeCount].DisplayName := JsonGetStr(ItemObj, 'name', '');
-        FUpgrades[FUpgradeCount].ResearchCost := JsonGetInt(ItemObj, 'research_cost', 100);
+        FUpgrades[FUpgradeCount].ResearchCost := EnsureRange(JsonGetInt(ItemObj, 'research_cost', 100), 0, 10000);
         FUpgrades[FUpgradeCount].EffectKey := JsonGetStr(ItemObj, 'effect_key', '');
         FUpgrades[FUpgradeCount].EffectValue := Single(JsonGetFloat(ItemObj, 'effect_value', 0.0));
         FUpgrades[FUpgradeCount].IsUnlocked := False;
@@ -747,6 +747,7 @@ var
   Root, ScenObj, SubObj, SiteObj: TJSONObject;
   ScenArr, SiteArr: TJSONArray;
   I, J, ValidCount: Integer;
+  HasPrimary: Boolean;
   S: TScenarioConfig;
 begin
   Result := False;
@@ -808,13 +809,13 @@ begin
         S.OrbiterFirstWindowHour := 7.0;
       end;
 
-      // Environment parameters
+      // Environment parameters (ensure TempDayMaxC > TempNightMinC)
       SubObj := JsonGetObj(ScenObj, 'environment');
       if SubObj <> nil then
       begin
         S.SunMaxElevationDeg := Single(EnsureRange(JsonGetFloat(SubObj, 'sun_max_elevation_deg', 75.0), 15.0, 90.0));
-        S.TempDayMaxC := Single(JsonGetFloat(SubObj, 'temp_day_max_c', 12.0));
-        S.TempNightMinC := Single(JsonGetFloat(SubObj, 'temp_night_min_c', -68.0));
+        S.TempNightMinC := Single(EnsureRange(JsonGetFloat(SubObj, 'temp_night_min_c', -68.0), -110.0, 10.0));
+        S.TempDayMaxC := Single(EnsureRange(JsonGetFloat(SubObj, 'temp_day_max_c', 12.0), S.TempNightMinC + 5.0, 45.0));
         S.DustStormChancePerSol := Single(EnsureRange(JsonGetFloat(SubObj, 'dust_storm_chance_per_sol', 0.10), 0.0, 1.0));
         S.RadStormChancePerSol := Single(EnsureRange(JsonGetFloat(SubObj, 'radiation_storm_chance_per_sol', 0.05), 0.0, 1.0));
         S.SlopeRoughnessMult := Single(EnsureRange(JsonGetFloat(SubObj, 'slope_roughness_mult', 1.0), 0.4, 2.0));
@@ -831,17 +832,17 @@ begin
         S.LooseSandCoverage := 0.20;
       end;
 
-      // Initial rover state
+      // Initial rover state (clamped so player never spawns already failed)
       SubObj := JsonGetObj(ScenObj, 'rover_initial');
       if SubObj <> nil then
       begin
         S.InitPos.X := Single(EnsureRange(JsonGetFloat(SubObj, 'x', 1024.0), 32.0, MAP_MAX_COORD - 32.0));
         S.InitPos.Y := Single(EnsureRange(JsonGetFloat(SubObj, 'y', 1024.0), 32.0, MAP_MAX_COORD - 32.0));
         S.InitHeadingDeg := Single(JsonGetFloat(SubObj, 'heading_deg', 45.0));
-        S.InitBatteryWh := Single(JsonGetFloat(SubObj, 'battery_wh', BATTERY_DEFAULT_CAP_WH));
-        S.InitCoreTempC := Single(JsonGetFloat(SubObj, 'core_temp_c', 18.0));
-        S.InitDustPct := Single(EnsureRange(JsonGetFloat(SubObj, 'dust_pct', 0.0), 0.0, 100.0));
-        S.InitChassisIntegrityPct := Single(EnsureRange(JsonGetFloat(SubObj, 'chassis_integrity_pct', 100.0), 10.0, 100.0));
+        S.InitBatteryWh := Single(EnsureRange(JsonGetFloat(SubObj, 'battery_wh', BATTERY_DEFAULT_CAP_WH), 250.0, 3000.0));
+        S.InitCoreTempC := Single(EnsureRange(JsonGetFloat(SubObj, 'core_temp_c', 18.0), TEMP_SAFE_MIN_C, TEMP_SAFE_MAX_C));
+        S.InitDustPct := Single(EnsureRange(JsonGetFloat(SubObj, 'dust_pct', 0.0), 0.0, 80.0));
+        S.InitChassisIntegrityPct := Single(EnsureRange(JsonGetFloat(SubObj, 'chassis_integrity_pct', 100.0), 25.0, 100.0));
       end
       else
       begin
@@ -855,6 +856,7 @@ begin
 
       // Science target sites
       S.SiteCount := 0;
+      HasPrimary := False;
       SiteArr := JsonGetArr(ScenObj, 'science_targets');
       if SiteArr <> nil then
       begin
@@ -873,12 +875,18 @@ begin
           S.Sites[S.SiteCount].Pos.X := Single(EnsureRange(JsonGetFloat(SiteObj, 'x', 1024.0), 32.0, MAP_MAX_COORD - 32.0));
           S.Sites[S.SiteCount].Pos.Y := Single(EnsureRange(JsonGetFloat(SiteObj, 'y', 1024.0), 32.0, MAP_MAX_COORD - 32.0));
           S.Sites[S.SiteCount].IsPrimary := JsonGetBool(SiteObj, 'is_primary', True);
+          if S.Sites[S.SiteCount].IsPrimary then
+            HasPrimary := True;
           S.Sites[S.SiteCount].DrillRequired := JsonGetBool(SiteObj, 'drill_required', True);
           S.Sites[S.SiteCount].DataSizeMB := Single(EnsureRange(JsonGetFloat(SiteObj, 'data_size_mb', 100.0), 10.0, 512.0));
-          S.Sites[S.SiteCount].SciencePoints := JsonGetInt(SiteObj, 'science_points', 100);
+          S.Sites[S.SiteCount].SciencePoints := Max(10, JsonGetInt(SiteObj, 'science_points', 100));
           Inc(S.SiteCount);
         end;
       end;
+
+      // Guarantee every scenario with targets has at least one primary mission objective
+      if (S.SiteCount > 0) and (not HasPrimary) then
+        S.Sites[0].IsPrimary := True;
 
       FScenarios[ValidCount] := S;
       Inc(ValidCount);
@@ -907,15 +915,15 @@ begin
 
     Key := LowerCase(Trim(AUpgrades[I].EffectKey));
     if Key = 'battery_capacity_wh' then
-      Result.BatteryCapacityWh := AUpgrades[I].EffectValue
+      Result.BatteryCapacityWh := Max(Result.BatteryCapacityWh, AUpgrades[I].EffectValue)
     else if Key = 'sand_slip_reduction_pct' then
-      Result.SandSlipReductionPct := AUpgrades[I].EffectValue
+      Result.SandSlipReductionPct := EnsureRange(Max(Result.SandSlipReductionPct, AUpgrades[I].EffectValue), 0.0, 50.0)
     else if Key = 'passive_thermal_w' then
-      Result.PassiveThermalW := AUpgrades[I].EffectValue
+      Result.PassiveThermalW := Max(Result.PassiveThermalW, AUpgrades[I].EffectValue)
     else if Key = 'max_uplink_mb_per_min' then
-      Result.MaxUplinkMbPerMin := AUpgrades[I].EffectValue
+      Result.MaxUplinkMbPerMin := Max(Result.MaxUplinkMbPerMin, AUpgrades[I].EffectValue)
     else if Key = 'lidar_detection_range_m' then
-      Result.LidarRangeM := AUpgrades[I].EffectValue;
+      Result.LidarRangeM := Max(Result.LidarRangeM, AUpgrades[I].EffectValue);
   end;
 end;
 
@@ -985,13 +993,18 @@ end;
 
 function TConfigManager.GetScenario(AIndex: Integer): TScenarioConfig;
 begin
-  Result := FScenarios[AIndex];
+  if (AIndex >= 0) and (AIndex < Length(FScenarios)) then
+    Result := FScenarios[AIndex]
+  else
+    FillChar(Result, SizeOf(TScenarioConfig), 0);
 end;
 
 function TConfigManager.GetUpgrade(AIndex: Integer): TUpgradeItem;
 begin
-  Result := FUpgrades[AIndex];
+  if (AIndex >= 0) and (AIndex < FUpgradeCount) then
+    Result := FUpgrades[AIndex]
+  else
+    FillChar(Result, SizeOf(TUpgradeItem), 0);
 end;
 
 end.
-

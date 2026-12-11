@@ -55,7 +55,7 @@ const
   MAX_REAL_DT_SEC        = 0.10;      // Clamp real-time frame delta on stall
 
   TIME_WARP_COUNT        = 5;
-  TIME_WARP_LEVELS: array[0..TIME_WARP_COUNT - 1] of Integer = (0, 1, 5, 15, 60);
+  TIME_WARP_LEVELS: array[0..TIME_WARP_COUNT - 1] of Integer = (0, 1, 5, 20, 60);
 
   // =========================================================================
   // TERRAIN MAP, RENDERING & PERFORMANCE BUDGET (WIN32 CPU-OPTIMIZED)
@@ -74,7 +74,8 @@ const
   TELEMETRY_SAMPLE_SEC   = 120.0;     // Record one telemetry point every 2 sim minutes
   MAX_DUST_PARTICLES     = 40;        // Hard cap for Win32 CPU particle budget
   MAX_COMMAND_QUEUE      = 128;       // Pre-allocated command buffer limit
-  MAX_LOG_LINES          = 400;       // Trim TMemo beyond 400 lines to prevent GDI lag
+  MAX_TRACK_QUEUE        = 256;       // Pre-allocated wheel track drain buffer limit
+  MAX_LOG_LINES          = 400;       // Trim log console beyond 400 lines to prevent GDI lag
 
   ZOOM_LEVEL_COUNT       = 5;
   ZOOM_LEVELS: array[0..ZOOM_LEVEL_COUNT - 1] of Single = (0.50, 0.75, 1.00, 1.50, 2.00);
@@ -130,17 +131,17 @@ const
   // ROVER MOBILITY, CHASSIS & TERRAIN CONSTANTS
   // =========================================================================
   ROVER_MIN_SPEED_MPS    = 0.05;
-  ROVER_MAX_SPEED_MPS    = 0.25;
+  ROVER_MAX_SPEED_MPS    = 0.30;      // Aligned with UI speed trackbar (0.05..0.30 m/s)
   ROVER_NOMINAL_DRIVE_W  = 55.0;
   ROVER_WHEELBASE_M      = 3.0;       // Half-footprint probe offset for 4-corner slope
 
-  SLOPE_SAFE_MAX_DEG     = 22.0;
+  SLOPE_SAFE_MAX_DEG     = 18.0;      // Caution band starts at 18 deg before high slip (23 deg)
   SLOPE_HIGH_SLIP_DEG    = 23.0;
   SLOPE_ROLLOVER_DEG     = 32.0;      // Permanent rollover threshold
   SLOPE_MAX_DRILL_DEG    = 12.0;      // Max slope allowed for core drilling
 
+  SLIP_WARN_PCT          = 35.0;      // Warn player before wheel wear begins (40%)
   SLIP_WEAR_START_PCT    = 40.0;      // Wheel wear begins above 40% slip
-  SLIP_WARN_PCT          = 45.0;      // Header warning threshold
   SLIP_PENALTY_PCT       = 50.0;      // Score penalty incident threshold
   SLIP_IMMOBILIZED_PCT   = 100.0;
   WHEEL_WEAR_PER_5MIN    = 1.0;       // -1% integrity per 5 sim mins at high slip
@@ -159,7 +160,7 @@ const
   // =========================================================================
   // SUBSYSTEMS, SENSORS & COMMUNICATIONS
   // =========================================================================
-  LIDAR_POWER_W          = 20.0;
+  LIDAR_POWER_W          = 15.0;      // Aligned with HUD display (15W)
   LIDAR_DEFAULT_RANGE_M  = 25.0;
   LIDAR_FOV_HALF_DEG     = 35.0;
 
@@ -232,4 +233,3 @@ const
 implementation
 
 end.
-

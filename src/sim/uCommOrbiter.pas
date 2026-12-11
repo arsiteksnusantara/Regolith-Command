@@ -240,7 +240,7 @@ procedure TCommOrbiterModel.Step(ATerrain: TTerrainMap; var ARover: TRoverTeleme
   AWantUpload: Boolean; ADtSec: Single; out ARes: TCommStepResult);
 var
   MissionHours, CycleH, WindowH, FirstH, RelH, CyclePos: Double;
-  WindowPhase, PassGain, WeatherLossDb, WearLossDb, SignalDbm, Quality: Single;
+  WindowPhase, PassGain, WeatherLossDb, WearLossDb, SignalDbm, SignalSpan, Quality: Single;
   MaxTransferMB, ActualMB: Single;
   HasPowerForRadio: Boolean;
 begin
@@ -346,12 +346,13 @@ begin
     else
     begin
       ARes.LinkAvailable := True;
+      SignalSpan := Max(5.0, -72.0 - FSpecs.SignalCutoffDbm);
       Quality := EnsureRange(
-        (SignalDbm - FSpecs.SignalCutoffDbm) / (-72.0 - FSpecs.SignalCutoffDbm),
+        (SignalDbm - FSpecs.SignalCutoffDbm) / SignalSpan,
         0.35,
         1.0
       );
-      AComm.UplinkRateMbPerMin := FSpecs.MaxUplinkMbPerMin * Quality;
+      AComm.UplinkRateMbPerMin := Max(0.1, FSpecs.MaxUplinkMbPerMin) * Quality;
     end;
   end;
 
@@ -422,4 +423,3 @@ begin
 end;
 
 end.
-
