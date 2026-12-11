@@ -27,18 +27,5 @@ A tactical, real-time planetary rover exploration and survival simulator built f
 3. Place `sqlite3.dll` and `bass.dll` alongside the compiled executable, with the `asset/` directory (`audio/`, `config/`, `data/`) intact.
 
 
-## Quick Controls
-
-| Key | Action |
-| :--- | :--- |
-| `Space` | Pause / Resume simulation |
-| `1` – `4` | Time Warp (`1x`, `5x`, `20x`, `60x`) |
-| `W` / `Enter` / `Backspace` | Plot Waypoint / Uplink Drafts / Undo Draft |
-| `H` | Emergency Halt (locks motors & purges queue) |
-| `L` | Toggle Hazard LiDAR scanner |
-| `C` / `F` / `0` | Center Rover / Follow Rover / Reset Zoom |
-| `F1` – `F5` | Toggle Map Layers (Contours, Slope, Shadows, LOS, Tracks) |
-
-## License
 
 This project is licensed under the GPL 3.0
