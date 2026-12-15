@@ -1,0 +1,454 @@
+{
+  "schema_version": "1.0",
+  "planet_constants": {
+    "sol_duration_hours": 24.6,
+    "daylight_hours": 12.3,
+    "night_hours": 12.3,
+    "map_dimension_m": 2048
+  },
+  "scenarios": [
+    {
+      "id": "SCEN_01_CRATER_BASIN",
+      "sector_index": 1,
+      "title": "Crater Basin Expedition",
+      "difficulty": "Standard",
+      "description": "Equatorial dry basin with gentle regolith slopes, predictable solar exposure, and low signal latency.",
+      "terrain_seed": 104829,
+      "max_sols": 5,
+      "start_sol": 1,
+      "start_hour": 6.5,
+      "comm_latency_sec": 3.0,
+      "orbiter": {
+        "azimuth_deg": 65.0,
+        "cycle_hours": 8.0,
+        "window_duration_hours": 4.0,
+        "first_window_hour": 7.0
+      },
+      "environment": {
+        "sun_max_elevation_deg": 78.0,
+        "temp_day_max_c": 12.0,
+        "temp_night_min_c": -68.0,
+        "dust_storm_chance_per_sol": 0.10,
+        "radiation_storm_chance_per_sol": 0.05,
+        "slope_roughness_mult": 0.85,
+        "loose_sand_coverage": 0.18
+      },
+      "rover_initial": {
+        "x": 1280.0,
+        "y": 640.0,
+        "heading_deg": 45.0,
+        "battery_wh": 1150.0,
+        "core_temp_c": 18.0,
+        "dust_pct": 2.0,
+        "chassis_integrity_pct": 100.0
+      },
+      "science_targets": [
+        {
+          "id": "SITE_01",
+          "name": "Basalt Rim Outcrop",
+          "x": 1350.0,
+          "y": 710.0,
+          "is_primary": true,
+          "sample_type": "Basaltic Core",
+          "data_size_mb": 95.0,
+          "science_points": 100,
+          "drill_required": true
+        },
+        {
+          "id": "SITE_02",
+          "name": "Silicate-Iron Deposit",
+          "x": 1452.0,
+          "y": 813.0,
+          "is_primary": true,
+          "sample_type": "Silicate/Fe Core",
+          "data_size_mb": 110.0,
+          "science_points": 120,
+          "drill_required": true
+        },
+        {
+          "id": "SITE_03",
+          "name": "Central Ejecta Blanket",
+          "x": 1640.0,
+          "y": 740.0,
+          "is_primary": true,
+          "sample_type": "Stratified Regolith",
+          "data_size_mb": 105.0,
+          "science_points": 110,
+          "drill_required": true
+        },
+        {
+          "id": "SITE_04",
+          "name": "South Terrace Micro-Vein",
+          "x": 1520.0,
+          "y": 530.0,
+          "is_primary": false,
+          "sample_type": "Spectrometer Scan",
+          "data_size_mb": 65.0,
+          "science_points": 70,
+          "drill_required": false
+        }
+      ]
+    },
+    {
+      "id": "SCEN_02_LOOSE_SAND",
+      "sector_index": 2,
+      "title": "Dune Sea Traverse",
+      "difficulty": "Moderate",
+      "description": "Broad aeolian sand basins with high slip hazards and hidden soft-sand pockets requiring active LiDAR.",
+      "terrain_seed": 284910,
+      "max_sols": 6,
+      "start_sol": 1,
+      "start_hour": 6.0,
+      "comm_latency_sec": 6.5,
+      "orbiter": {
+        "azimuth_deg": 110.0,
+        "cycle_hours": 8.2,
+        "window_duration_hours": 3.5,
+        "first_window_hour": 8.0
+      },
+      "environment": {
+        "sun_max_elevation_deg": 74.0,
+        "temp_day_max_c": 15.0,
+        "temp_night_min_c": -72.0,
+        "dust_storm_chance_per_sol": 0.20,
+        "radiation_storm_chance_per_sol": 0.10,
+        "slope_roughness_mult": 1.00,
+        "loose_sand_coverage": 0.45
+      },
+      "rover_initial": {
+        "x": 520.0,
+        "y": 540.0,
+        "heading_deg": 60.0,
+        "battery_wh": 1100.0,
+        "core_temp_c": 15.0,
+        "dust_pct": 5.0,
+        "chassis_integrity_pct": 100.0
+      },
+      "science_targets": [
+        {
+          "id": "SITE_01",
+          "name": "Barchan Crest Ridge",
+          "x": 790.0,
+          "y": 680.0,
+          "is_primary": true,
+          "sample_type": "Aeolian Silt Scan",
+          "data_size_mb": 85.0,
+          "science_points": 95,
+          "drill_required": false
+        },
+        {
+          "id": "SITE_02",
+          "name": "Exposed Bedrock Island",
+          "x": 1120.0,
+          "y": 920.0,
+          "is_primary": true,
+          "sample_type": "Sedimentary Core",
+          "data_size_mb": 130.0,
+          "science_points": 135,
+          "drill_required": true
+        },
+        {
+          "id": "SITE_03",
+          "name": "Fossilized Ripple Bed",
+          "x": 1460.0,
+          "y": 1180.0,
+          "is_primary": true,
+          "sample_type": "Sulfate Core",
+          "data_size_mb": 125.0,
+          "science_points": 130,
+          "drill_required": true
+        },
+        {
+          "id": "SITE_04",
+          "name": "Eastern Gravel Shelf",
+          "x": 1680.0,
+          "y": 890.0,
+          "is_primary": false,
+          "sample_type": "Mineral Assay",
+          "data_size_mb": 75.0,
+          "science_points": 80,
+          "drill_required": false
+        }
+      ]
+    },
+    {
+      "id": "SCEN_03_LONG_SHADOW",
+      "sector_index": 3,
+      "title": "Deep Canyon Shadows",
+      "difficulty": "Challenging",
+      "description": "Steep canyon walls cast prolonged shadows and block direct orbiter line-of-sight.",
+      "terrain_seed": 391044,
+      "max_sols": 8,
+      "start_sol": 1,
+      "start_hour": 7.0,
+      "comm_latency_sec": 11.0,
+      "orbiter": {
+        "azimuth_deg": 215.0,
+        "cycle_hours": 9.0,
+        "window_duration_hours": 3.0,
+        "first_window_hour": 9.5
+      },
+      "environment": {
+        "sun_max_elevation_deg": 62.0,
+        "temp_day_max_c": 4.0,
+        "temp_night_min_c": -78.0,
+        "dust_storm_chance_per_sol": 0.25,
+        "radiation_storm_chance_per_sol": 0.15,
+        "slope_roughness_mult": 1.30,
+        "loose_sand_coverage": 0.25
+      },
+      "rover_initial": {
+        "x": 440.0,
+        "y": 1520.0,
+        "heading_deg": 125.0,
+        "battery_wh": 1080.0,
+        "core_temp_c": 10.0,
+        "dust_pct": 8.0,
+        "chassis_integrity_pct": 96.0
+      },
+      "science_targets": [
+        {
+          "id": "SITE_01",
+          "name": "North Escarpment Strata",
+          "x": 760.0,
+          "y": 1340.0,
+          "is_primary": true,
+          "sample_type": "Phyllosilicate Core",
+          "data_size_mb": 140.0,
+          "science_points": 140,
+          "drill_required": true
+        },
+        {
+          "id": "SITE_02",
+          "name": "Shadowed Gorge Floor",
+          "x": 1090.0,
+          "y": 1040.0,
+          "is_primary": true,
+          "sample_type": "Subsurface Ice Core",
+          "data_size_mb": 160.0,
+          "science_points": 165,
+          "drill_required": true
+        },
+        {
+          "id": "SITE_03",
+          "name": "Relay Mesa Summit",
+          "x": 1390.0,
+          "y": 1260.0,
+          "is_primary": true,
+          "sample_type": "Atmospheric/Rock Scan",
+          "data_size_mb": 95.0,
+          "science_points": 110,
+          "drill_required": false
+        },
+        {
+          "id": "SITE_04",
+          "name": "South Ravine Talus",
+          "x": 1580.0,
+          "y": 760.0,
+          "is_primary": true,
+          "sample_type": "Carbonate Core",
+          "data_size_mb": 135.0,
+          "science_points": 145,
+          "drill_required": true
+        },
+        {
+          "id": "SITE_05",
+          "name": "West Rim Overlook",
+          "x": 620.0,
+          "y": 910.0,
+          "is_primary": false,
+          "sample_type": "Spectrometer Scan",
+          "data_size_mb": 80.0,
+          "science_points": 90,
+          "drill_required": false
+        }
+      ]
+    },
+    {
+      "id": "SCEN_04_DUST_RIDGE",
+      "sector_index": 4,
+      "title": "Tempest Ridge Operations",
+      "difficulty": "Hard",
+      "description": "High-altitude windswept plateau with frequent regional dust storms and solar radiation events.",
+      "terrain_seed": 472819,
+      "max_sols": 10,
+      "start_sol": 1,
+      "start_hour": 6.0,
+      "comm_latency_sec": 14.0,
+      "orbiter": {
+        "azimuth_deg": 310.0,
+        "cycle_hours": 10.0,
+        "window_duration_hours": 2.8,
+        "first_window_hour": 10.0
+      },
+      "environment": {
+        "sun_max_elevation_deg": 58.0,
+        "temp_day_max_c": -2.0,
+        "temp_night_min_c": -81.0,
+        "dust_storm_chance_per_sol": 0.35,
+        "radiation_storm_chance_per_sol": 0.22,
+        "slope_roughness_mult": 1.35,
+        "loose_sand_coverage": 0.32
+      },
+      "rover_initial": {
+        "x": 380.0,
+        "y": 420.0,
+        "heading_deg": 50.0,
+        "battery_wh": 1080.0,
+        "core_temp_c": 5.0,
+        "dust_pct": 12.0,
+        "chassis_integrity_pct": 94.0
+      },
+      "science_targets": [
+        {
+          "id": "SITE_01",
+          "name": "Wind-Scoured Basalt Spur",
+          "x": 720.0,
+          "y": 640.0,
+          "is_primary": true,
+          "sample_type": "Volcanic Glass Core",
+          "data_size_mb": 145.0,
+          "science_points": 145,
+          "drill_required": true
+        },
+        {
+          "id": "SITE_02",
+          "name": "Central Caldera Vent",
+          "x": 1060.0,
+          "y": 1020.0,
+          "is_primary": true,
+          "sample_type": "Hydrothermal Core",
+          "data_size_mb": 175.0,
+          "science_points": 175,
+          "drill_required": true
+        },
+        {
+          "id": "SITE_03",
+          "name": "North Saddle Outcrop",
+          "x": 1340.0,
+          "y": 1480.0,
+          "is_primary": true,
+          "sample_type": "Iron-Oxide Core",
+          "data_size_mb": 150.0,
+          "science_points": 150,
+          "drill_required": true
+        },
+        {
+          "id": "SITE_04",
+          "name": "East Leeward Basin",
+          "x": 1690.0,
+          "y": 1150.0,
+          "is_primary": true,
+          "sample_type": "Sulfate Evaporite",
+          "data_size_mb": 140.0,
+          "science_points": 140,
+          "drill_required": true
+        },
+        {
+          "id": "SITE_05",
+          "name": "South Beacon Spire",
+          "x": 1210.0,
+          "y": 540.0,
+          "is_primary": false,
+          "sample_type": "Spectrometer Scan",
+          "data_size_mb": 90.0,
+          "science_points": 100,
+          "drill_required": false
+        }
+      ]
+    },
+    {
+      "id": "SCEN_05_POLAR_RIM",
+      "sector_index": 5,
+      "title": "Polar Perimeter Survival",
+      "difficulty": "Extreme",
+      "description": "Low-angle grazing sunlight, severe cryogenic nights, steep crater rims, and maximum signal latency.",
+      "terrain_seed": 599102,
+      "max_sols": 14,
+      "start_sol": 1,
+      "start_hour": 7.5,
+      "comm_latency_sec": 18.0,
+      "orbiter": {
+        "azimuth_deg": 180.0,
+        "cycle_hours": 11.5,
+        "window_duration_hours": 2.5,
+        "first_window_hour": 11.0
+      },
+      "environment": {
+        "sun_max_elevation_deg": 44.0,
+        "temp_day_max_c": -18.0,
+        "temp_night_min_c": -85.0,
+        "dust_storm_chance_per_sol": 0.25,
+        "radiation_storm_chance_per_sol": 0.25,
+        "slope_roughness_mult": 1.45,
+        "loose_sand_coverage": 0.28
+      },
+      "rover_initial": {
+        "x": 1024.0,
+        "y": 360.0,
+        "heading_deg": 90.0,
+        "battery_wh": 1100.0,
+        "core_temp_c": -5.0,
+        "dust_pct": 10.0,
+        "chassis_integrity_pct": 92.0
+      },
+      "science_targets": [
+        {
+          "id": "SITE_01",
+          "name": "Sunlit Ridge Terrace",
+          "x": 860.0,
+          "y": 690.0,
+          "is_primary": true,
+          "sample_type": "Permafrost Regolith",
+          "data_size_mb": 155.0,
+          "science_points": 150,
+          "drill_required": true
+        },
+        {
+          "id": "SITE_02",
+          "name": "Cryo-Trap Crater Floor",
+          "x": 1040.0,
+          "y": 1050.0,
+          "is_primary": true,
+          "sample_type": "Volatile Water-Ice Core",
+          "data_size_mb": 190.0,
+          "science_points": 195,
+          "drill_required": true
+        },
+        {
+          "id": "SITE_03",
+          "name": "North Rim Peak of Eternal Light",
+          "x": 1180.0,
+          "y": 1540.0,
+          "is_primary": true,
+          "sample_type": "Ancient Crust Core",
+          "data_size_mb": 165.0,
+          "science_points": 165,
+          "drill_required": true
+        },
+        {
+          "id": "SITE_04",
+          "name": "West Glacial Scarp",
+          "x": 580.0,
+          "y": 1220.0,
+          "is_primary": true,
+          "sample_type": "Layered Ice Core",
+          "data_size_mb": 170.0,
+          "science_points": 170,
+          "drill_required": true
+        },
+        {
+          "id": "SITE_05",
+          "name": "East Polar Outpost",
+          "x": 1560.0,
+          "y": 980.0,
+          "is_primary": false,
+          "sample_type": "Spectrometer Scan",
+          "data_size_mb": 100.0,
+          "science_points": 110,
+          "drill_required": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "schema_version": "1.0",
+  "rover_model": "RC-6X Pathfinder",
+  "chassis": {
+    "wheel_count": 6,
+    "max_integrity_pct": 100.0,
+    "degraded_threshold_pct": 40.0,
+    "degraded_motor_power_mult": 1.35,
+    "actuator_jam_integrity_threshold_pct": 60.0,
+    "actuator_jam_temp_threshold_c": -15.0,
+    "actuator_recalibration_minutes": 15.0,
+    "safe_slope_max_deg": 22.0,
+    "high_slip_slope_min_deg": 23.0,
+    "rollover_slope_deg": 32.0,
+    "max_drill_slope_deg": 12.0
+  },
+  "mobility": {
+    "min_target_speed_mps": 0.05,
+    "max_target_speed_mps": 0.25,
+    "nominal_drive_power_w": 55.0,
+    "high_slip_wear_threshold_pct": 40.0,
+    "wheel_wear_pct_per_5min": 1.0,
+    "loose_sand_quadratic_slip_deg": 15.0,
+    "terrain_rolling_resistance": {
+      "bedrock": 1.0,
+      "compact_regolith": 1.3,
+      "loose_sand": 2.1
+    }
+  },
+  "power": {
+    "battery_capacity_wh": 1200.0,
+    "battery_critical_threshold_pct": 10.0,
+    "battery_deep_discharge_loss_pct": 2.0,
+    "solar_peak_output_w": 180.0,
+    "solar_slope_facing_bonus_max": 0.15,
+    "dust_max_efficiency_loss": 0.80,
+    "dust_clear_accumulation_pct_per_sol": 1.5,
+    "dust_storm_accumulation_mult": 4.0,
+    "dust_vibration_clean_pct": 25.0,
+    "dust_vibration_energy_wh": 15.0,
+    "dust_vibration_duration_minutes": 10.0,
+    "avionics_base_load_w": 15.0,
+    "max_system_load_w": 260.0
+  },
+  "thermal": {
+    "min_temp_c": -70.0,
+    "max_temp_c": 65.0,
+    "safe_min_temp_c": -20.0,
+    "safe_max_temp_c": 45.0,
+    "damage_low_temp_c": -35.0,
+    "damage_high_temp_c": 55.0,
+    "fatal_low_temp_c": -55.0,
+    "fatal_exposure_hours": 2.0,
+    "storm_convection_cooling_mult": 2.2,
+    "heater_levels_w": {
+      "off": 0.0,
+      "level_1": 30.0,
+      "level_2": 60.0
+    }
+  },
+  "subsystems": {
+    "lidar": {
+      "power_w": 20.0,
+      "detection_range_m": 25.0
+    },
+    "core_drill": {
+      "power_w": 65.0,
+      "duration_minutes": 30.0
+    },
+    "spectrometer": {
+      "power_w": 35.0,
+      "duration_minutes": 15.0
+    },
+    "comm_radio": {
+      "power_w": 80.0,
+      "max_uplink_mb_per_min": 2.0,
+      "signal_cutoff_dbm": -110.0
+    },
+    "storage": {
+      "max_science_memory_mb": 512.0
+    }
+  },
+  "upgrades": [
+    {
+      "id": "UPG_BATTERY_1500",
+      "name": "High-Density Lithium-Sulfur Pack",
+      "research_cost": 120,
+      "effect_key": "battery_capacity_wh",
+      "effect_value": 1500.0
+    },
+    {
+      "id": "UPG_DEEP_GRIP_TIRES",
+      "name": "Deep-Grouser Titanium Mesh Wheels",
+      "research_cost": 100,
+      "effect_key": "sand_slip_reduction_pct",
+      "effect_value": 15.0
+    },
+    {
+      "id": "UPG_RHU_HEATER",
+      "name": "Radioisotope Heater Units (RHU)",
+      "research_cost": 150,
+      "effect_key": "passive_thermal_w",
+      "effect_value": 10.0
+    },
+    {
+      "id": "UPG_DATA_COMPRESSOR",
+      "name": "Lossless Telemetry Compressor",
+      "research_cost": 110,
+      "effect_key": "max_uplink_mb_per_min",
+      "effect_value": 3.5
+    },
+    {
+      "id": "UPG_LONGRANGE_LIDAR",
+      "name": "Extended-Range Hazard LiDAR",
+      "research_cost": 130,
+      "effect_key": "lidar_detection_range_m",
+      "effect_value": 45.0
+    }
+  ]
+}
+
