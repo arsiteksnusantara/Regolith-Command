@@ -1,4 +1,7 @@
 # 🚀 Regolith Command: Sol Operations
+![Lazarus Supported](https://img.shields.io/badge/Lazarus-Supported-blue.svg)
+![FPC Supported](https://img.shields.io/badge/FPC-Supported-yellow.svg)
+![BGRABitmap](https://img.shields.io/badge/Dependency-BGRABitmap-brightgreen.svg)
 
 **Regolith Command: Sol Operations** is a tactical planetary rover command and telemetry simulation game built with **Free Pascal / Lazarus**. As Mission Operations Director, you guide the autonomous **RC-6X Pathfinder** rover across a 2048×2048 meter alien terrain—balancing solar power, cryogenic thermal survival, RF signal latency, terrain traction, and orbital communication windows.
 
